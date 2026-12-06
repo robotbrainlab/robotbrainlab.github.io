@@ -44,8 +44,8 @@ own `front/`, `tools/`, `assets/`, `content/` or `cover/`. Only the guide does.
 | `web-applications` | *Web Applications from Zero* | Not published alone. Its six chapters are the pre-book inside the guide |
 | `modern-ai` | *Modern AI: Research, Science and Engineering* | **In research.** No manuscript yet |
 | `python` | *Python from Zero* | **Paused by the owner, 2026-12-07** (`future-books/README.md` decision 25); nothing here changes and it restarts on his word. **Ready to write since 2026-11-13.** 51 chapters approved; `GATES.md` settles what says a chapter is finished, so both of decision 8's conditions are met. It builds today (`make -C books/latex BOOK=python`), with every chapter listed in `book.tex` and commented out. No chapter is drafted. `CLAUDE.md` governs a session here |
-| `future-books` | The decisions for *Python* and *Machine Learning and Deep Learning*, plus five topics that are a `TOC.md` and nothing else | **Decisions, not a book.** Python has started; Machine Learning and Deep Learning has not. `[2026-12-07]` **The book written now is *Deep Learning and LLMs from Zero*** — decisions 25 to 39 |
-| `deep-learning-and-llms` | *Deep Learning and LLMs from Zero* | **Contents approved 2026-12-07.** `TOC.md`: 57 chapters in eight parts, reviewed twice by independent agents before approval. No chapter, no `book.tex` and no rules yet |
+| `future-books` | The decisions for *Python* and *Machine Learning and Deep Learning*, plus five topics that are a `TOC.md` and nothing else | **Decisions, not a book.** Python has started; Machine Learning and Deep Learning has not. `[2026-12-07]` **The book written now is *Deep Learning and LLMs from Zero*** — decisions 25 to 40 |
+| `deep-learning-and-llms` | *Deep Learning and LLMs from Zero* | **Contents approved and rules written, 2026-12-07.** `TOC.md`: 57 chapters in eight parts, reviewed twice by independent agents before approval. `GATES.md` holds the rules, taken from *Modern AI Engineering from Zero*. `CLAUDE.md` governs a session here. No chapter, no `book.tex` and no rules yet |
 
 ## `latex/` — the shared build
 

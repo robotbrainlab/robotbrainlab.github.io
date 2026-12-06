@@ -1,0 +1,236 @@
+# Deep Learning and LLMs from Zero — the rules, and what says a chapter is finished
+
+**`[STATED 2026-12-07]` This file is the second of decision 8's two conditions.** The owner was
+shown the proposal in plain words and answered: *"Yes! I love the modern ai book. so keep that in
+mind."*
+
+**Read that answer as two rulings, not one.** The rules below are agreed. And **the book this one
+is modelled on is *Modern AI Engineering from Zero***, not *Python from Zero*. A first proposal
+was built from the Python book's list of tools, and the owner stopped it: *"I would prefer you
+looking at the Modern AI book, how it was built and stuff."* **Where this file is silent, do what
+that book did.**
+
+**What was read to write this**, so that a later session knows what it rests on:
+`../modern-ai-engineering-from-zero/docs/BOOK-GUIDE.md` and `docs/HANDOVER.md` in full; its
+chapters 1, 8 and 17 in full; its records for chapters 11 and 45; `../python/GATES.md` in full
+and seven of the Python book's twenty tool files. **`docs/LEDGER-DEFECTS.md` (99 entries) and
+`docs/AUDIT-2026-10-30.md` were read in full by an agent**, which reported every entry; the
+entry numbers cited below come from that report and each must be read at its source before it
+is relied on.
+
+---
+
+## 1. What is kept exactly as the finished book had it
+
+Each of these survived 57 chapters. **They are stated in
+`../modern-ai-engineering-from-zero/docs/BOOK-GUIDE.md` and are not restated here**: a rule may
+be cited from several files and stated in only one.
+
+| Kept | Where it is stated |
+|---|---|
+| The chapter shape | `BOOK-GUIDE.md` §5 |
+| The voice, with chapter 1 as its reference | §7, and §6 of this file |
+| Every mechanism chapter carries a worked numeric example small enough to check by hand | §6, last paragraph |
+| Labs are isolated, pin their versions, and ship their data | §9 |
+| Page counts never decide what goes in | §11, and decision 14 |
+| The five-step loop, one chapter at a time | §14 |
+| Every applied fix is a sweep, counted, back matter first | §14.2 |
+| The stopping rule, with its 30 October amendment | §14.3 |
+| The staged driver and the evidenced record, with non-scope declared before writing | §14.5 |
+| The gates, and the three rules about gates | §14.6 |
+| Correctness outranks the source | §14.7 |
+| The interview bank's questions are the acceptance test | §15 |
+
+**One rule added by the Python book is kept too**: a gate must prove it read something. Every
+gate prints how many files it read, and a gate that read none fails (`../python/GATES.md` §3.2).
+
+## 2. The first rule: the program before the words
+
+**The program is written and run first. Every sentence about a result is written while looking
+at that result.**
+
+**Why this is first.** In the finished book eight chapters needed two to four review rounds
+each, and its handover gives one cause for all of them: *"a prose claim about program output
+written without querying the data first."* That book had eleven labs. This one has a lab in
+every chapter.
+
+**What it means when writing:**
+
+- A number in the book is copied out of a program's saved output. It is never typed.
+- A claim about one case is looked up by that case's own name, not read off a summary table
+  (ledger entry 85).
+- A claim about what a program *does* is written after reading the function that does it
+  (entry 88).
+- A `print()` line that states a count or a comparison computes it; it does not carry a number
+  typed from an earlier run (entries 64 and 72).
+- Numbers are printed the way a reader working by hand from the page would get them. Where
+  rounding makes the last digit differ, the book says so and says why, as chapter 8 of the
+  finished book does (entries 22, 53 and 83).
+
+## 3. Six rules that are new
+
+The finished book's ledger holds no lesson for these. Each is a thing that book did not have to
+face.
+
+### 3.1 A lab program and its output cannot drift apart
+
+The finished book kept its lab programs in a folder outside the repository, and its handover
+says of re-running them: *"there is still no mechanism."* Its chapter 47 printed a three-design
+program beside two-design output for that reason.
+
+**The rule.** Every lab program lives in `labs/chNN/`, with its saved output beside it. A tool
+copies the output into the chapter. **A gate fails when a program has changed since its output
+was saved.**
+
+### 3.2 A trained model gives a different number on every run
+
+- Every run sets a seed.
+- **A result is a range from several runs, never one number.** Chapter 14 of this book teaches
+  the method; every later chapter uses it.
+- The reader's expected result in a lab step is a range, or a shape, or an assertion that must
+  pass. It is never an exact figure that only this machine produces.
+- A sentence may quote an exact figure only when the program is deterministic. Everything else
+  is described by its range (entry 63).
+
+### 3.3 Some runs are long
+
+**Most labs finish in about ten minutes on the owner's machine.** The long ones are named
+exceptions, and each says how long it takes: pretraining (chapter 41), the comparison across
+sizes (43), and the fine-tuning chapters of Part VII.
+
+**A long run is not re-run on every gate.** The gate in §3.1 compares the program against the
+one its output was saved from, and only a changed program needs its run again.
+
+### 3.4 A derivation can be wrong and still read well
+
+No tool can check a line of algebra. So **every derivation is checked by a program, two ways**:
+
+1. The numbers worked by hand in the chapter against the same numbers from the program.
+2. The slope the derivation gives against a slope measured directly. This is the numerical
+   check that chapter 7 of this book teaches the reader.
+
+The review agent is also told to work each derivation with a calculator, because the arithmetic
+gate cannot read a display equation (entry 39).
+
+### 3.5 Nothing is used before it is taught
+
+`TOC.md` states the rule: *"no chapter may use a piece of mathematics that no earlier row
+names."* Two reviews found it broken in the contents list itself.
+
+**The mechanism: one table for the whole book**, `LEDGER-TAUGHT.md`, holding every symbol and
+every piece of mathematics with the chapter that introduces it. A gate fails a chapter that
+uses one earlier. This is the finished book's `verify-inputs.py` with a list made for this
+book, and it covers notation, which that book's audit found uneven and no gate watched.
+
+### 3.6 Plots
+
+- Every plot is made by a lab program and saved beside it. None is drawn by hand.
+- The words about a plot are written while looking at it.
+- A plot is covered by §3.1: a changed program means a new plot.
+
+**Not yet proven**: that the shared build in `../latex/` can place a picture on a page. The
+finished book has none. This is tried before chapter 1.
+
+### Two smaller rules
+
+- **One set of software versions for the whole book**, recorded in one file. The book names the
+  machine its figures came from.
+- **Each chapter's record names what was read before writing it**: the original paper, or the
+  chapter of a standard book. The finished book's syllabus came from the owner's research
+  notes; this book's does not, so the source of each chapter has to be named.
+
+## 4. The checks
+
+**This is the plan for the tools. None is built yet.** The finished book's suite is the
+starting point; three tools come from the Python book.
+
+| Tool | What happens to it |
+|---|---|
+| `chapter.py`, `patch.py`, `build-probe.sh`, `glossary.py`, `cheatsheet.py`, `verify-record.py`, `verify-absolutes.py`, `verify-render.py`, `verify-index.py`, `verify-coverage.py`, `citations.py`, `check-all.sh`, `check.sh` | **Kept.** Paths, part numbers and the chapter range change to this book's |
+| `verify-arithmetic.py` | **Kept.** The Python book dropped it; this book is full of printed sums. It cannot read a display equation, and the review brief says so (entry 39) |
+| `verify-bank.py` | **Kept.** This book writes the bank's questions first, as the finished book did |
+| `verify-voice.py` | **Kept**, with its word list reviewed once for this book |
+| `verify-inputs.py` | **Kept, with a new list**: this book's terms, symbols and mathematics, each with its owning chapter (§3.5) |
+| `verify-boundary.py` | **Kept, turned round.** The finished book forbade deep-learning theory. This book forbids only the ten short entries of decision 36, and chapter 56 is exempt |
+| `verify-code.py` | **From the Python book, and changed.** It runs a block with a `>>>` prompt and compiles the rest. It gains §3.1: a lab program must match the one its output was saved from |
+| `verify-contents.py` | **From the Python book**, with this book's eight part names |
+| `verify-outline.py`, `pages.py` | **Not kept.** The first cannot run on the shared build (`../python/GATES.md` §2.5). The second reads a page column that `TOC.md` does not have, on purpose |
+| **New: a lab gate** | §3.1 and §3.2: saved output is fresh, and a figure quoted in the chapter lies inside its saved range |
+
+**Every gate is proven before it is trusted**: break something it should catch and watch it
+fail (`BOOK-GUIDE.md` §14.6, rule 2).
+
+## 5. The two reviews
+
+A review is an agent and a brief. Both briefs are taken from `../python/docs/briefs/`, which
+were themselves taken from the finished book's §14.4, and are rewritten for this book.
+
+**The mode to look hardest for stays the same**: a claim stated wider than its support. In the
+finished book a pass briefed on that one mode found 36 such claims in ten chapters that had
+passed two reviews (entry 44).
+
+**Three things are added to the first brief for this book:**
+
+1. Work every derivation with a calculator, and say which lines you could not check.
+2. Run the lab's programs and compare what they print with what the chapter prints.
+3. Name anything the chapter uses that `LEDGER-TAUGHT.md` does not show an earlier chapter
+   giving the reader.
+
+## 6. The language
+
+**The voice is *Modern AI Engineering from Zero*, chapter 1** — decision 24, and
+`BOOK-GUIDE.md` §7. **Read that chapter before writing, not a summary of it.** The owner on
+2026-12-07: *"I love the modern ai book."* **So its style is kept as it is, house style
+included.**
+
+**One thing is added, because that book never needed it.** It teaches mathematics as notation
+to read; its chapter 8 calls itself a vocabulary list. This book derives. **A derivation is
+written like this:**
+
+- one step on each line;
+- the reason for the step in words beside it;
+- the same small numbers running beside the symbols, so that every line can be checked.
+
+**Chapter 8 of the finished book is the reference for how a formula is read**: name every
+symbol, say what shape each one is, read outward from the innermost brackets, put in the
+smallest numbers that could work.
+
+**Two cautions, which are not rules.** I put three changes to the owner; he answered that he
+loves that book, so the two that would change its style are recorded as things to watch and
+nothing more:
+
+- The closing line *"That is the whole of it"*, in several forms, appears four times in that
+  book's chapters 1 and 8. Over a long book it is heard.
+- That book bolds whole sentences for emphasis, and its guide calls this house style. Its own
+  records show the cost: bold phrases reaching the index as if they were terms. `verify-index.py`
+  is the gate for that, and it stays.
+
+## 7. How the book gets written, and who is asked what
+
+**One chapter at a time, finished completely, before the next one starts.** Research, the
+programs, the writing, both reviews, the fixes and the gates all happen inside one chapter.
+
+**The owner is not asked to approve each chapter.** He ruled this for the Python book on
+2026-11-13 and agreed to the same method here on 2026-12-07. The reviews, the gates and the
+record do that work.
+
+**Each part is delivered as its own PDF when it is finished** (decision 26).
+
+**Edits quote the text they remove.** `../../.claude/CLAUDE.md` makes this a standing rule for
+the whole repository and says why.
+
+## 8. Before chapter 1
+
+Decision 8's two conditions are met: the contents are approved (decision 39) and the rules are
+this file. **Four things are still to do, and chapter 1 waits for them:**
+
+1. **Build the tools in §4.** None exists in this folder.
+2. **Set up the build**: `book.tex` and `book-meta.tex`, and prove that a picture can be placed
+   (§3.6) and that mathematics typesets, which the shared build does for the finished book
+   through `../latex/styles/`.
+3. **Fix the software versions** (§3). One thing to check first: this machine runs Python
+   3.15, and the libraries this book needs may not support it yet.
+4. **Try the two labs `TOC.md` names**: the deeper network that trains worse, and the larger
+   model that does better on new data. If either does not appear, its row changes.
+
+Then the bank's questions are written from `TOC.md`, and chapter 1 begins.

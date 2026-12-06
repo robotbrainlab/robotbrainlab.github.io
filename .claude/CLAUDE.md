@@ -48,17 +48,14 @@ why there are three kinds and not six — see the note at the end of this sectio
    answered, about what he expected this process to be; **it is open but it does not block the
    work.** Nothing about the website.
 3. **`[STATED 2026-12-07]` *Deep Learning and LLMs from Zero*.** One book, two halves: deep
-   learning, then a small GPT the reader trains and fine-tunes. **The contents are
-   approved** (decision 39): `books/deep-learning-and-llms/TOC.md`, 57 chapters in eight parts.
-   **No chapter exists**, and the book has no `CLAUDE.md` of its own yet, so it does not govern
-   itself. **Read `books/future-books/README.md` first**: its first section says what changed on
-   2026-12-07, and decisions 25 to 39 are this book. **Then read `TOC.md`**; its section *Still
-   open* lists what is left. **The next action is the rules**: which of `books/python/GATES.md`
-   and its tools transfer to a book with mathematics and trained models in it, put to the owner
-   as a proposal with a reason for each. **No chapter is drafted until he rules on them**
-   (decision 8). Two labs are tried before chapter 1; `TOC.md` names them. **Decision 32 binds
-   every change to the contents**: a topic is taught, and a short entry is an exception he sees
-   first. Nothing about the website.
+   learning, then a small GPT the reader trains and fine-tunes. The book in
+   `books/deep-learning-and-llms/`. **It governs itself** — go straight to
+   `books/deep-learning-and-llms/CLAUDE.md`. The contents are approved (57 chapters in eight
+   parts, decision 39) and the rules are written (`GATES.md`, decision 40), so both of decision
+   8's conditions are met. **No chapter exists.** **The next action is `GATES.md` §8**: four
+   things to do before chapter 1 — build the tools, set up the build, fix the software versions,
+   and try two labs. **It is modelled on *Modern AI Engineering from Zero*, not on the Python
+   book**; the owner said so on 2026-12-07. Nothing about the website.
 
 **Three things that are NOT session kinds, and why:**
 
