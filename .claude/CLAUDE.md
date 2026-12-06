@@ -27,7 +27,7 @@ why there are three kinds and not six — see the note at the end of this sectio
 |---|---|
 | `Working on the website` | Pages, links, books, the roadmap sources, publishing, and the restyle |
 | `Modern AI research` | *Modern AI: Research, Science and Engineering* — choosing the areas the book covers |
-| `Writing Python from Zero` | The Python book: 51 chapters approved, no chapter drafted yet |
+| `Deep Learning and LLMs from Zero` | The new book: deep learning, then a GPT you train and fine-tune. 57 chapters approved, no chapter drafted yet |
 
 **Then follow the matching kind below.**
 
@@ -47,38 +47,36 @@ why there are three kinds and not six — see the note at the end of this sectio
    judge, before any area is cut. The roadmap's second section records a question he has not
    answered, about what he expected this process to be; **it is open but it does not block the
    work.** Nothing about the website.
-3. **`[2026-11-14]` Writing *Python from Zero*.** The book in `books/python/`. **It governs
-   itself** — go straight to `books/python/CLAUDE.md`, which names the next action on its first
-   screen. **Nothing is blocked.** Both of decision 8's conditions are met: the contents were
-   approved on 2026-11-12, and the rules are `books/python/GATES.md`, ruled on 2026-11-13.
-   **The next action is to write chapter 1**, `01-getting-python-and-running-something`.
-   **One chapter at a time, and the owner is not asked to approve each one** — the two review
-   agents, the gates and the chapter record do that work. Nothing about the website.
+3. **`[STATED 2026-12-07]` *Deep Learning and LLMs from Zero*.** One book, two halves: deep
+   learning, then a small GPT the reader trains and fine-tunes. **The contents are
+   approved** (decision 39): `books/deep-learning-and-llms/TOC.md`, 57 chapters in eight parts.
+   **No chapter exists**, and the book has no `CLAUDE.md` of its own yet, so it does not govern
+   itself. **Read `books/future-books/README.md` first**: its first section says what changed on
+   2026-12-07, and decisions 25 to 39 are this book. **Then read `TOC.md`**; its section *Still
+   open* lists what is left. **The next action is the rules**: which of `books/python/GATES.md`
+   and its tools transfer to a book with mathematics and trained models in it, put to the owner
+   as a proposal with a reason for each. **No chapter is drafted until he rules on them**
+   (decision 8). Two labs are tried before chapter 1; `TOC.md` names them. **Decision 32 binds
+   every change to the contents**: a topic is taught, and a short entry is an exception he sees
+   first. Nothing about the website.
 
-**Two things that are NOT session kinds, and why:**
+**Three things that are NOT session kinds, and why:**
 
 - **`[STATED 2026-11-12]` *Modern AI Engineering from Zero* is finished and needs no session
   type.** It is in `books/modern-ai-engineering-from-zero/` — **renamed from `interview-prep/` on
   2026-11-12**, because the book outlived the interview deadline it was named for. A change to it
   is website or book work like any other; the book governs itself through its own `docs/`.
-- **`[STATED 2026-11-12]` *Machine Learning and Deep Learning* is not started and may not be.** The
-  owner ruled that the books are written **sequentially**: *"once Python book is completely done we
-  will go to ML&DL book."* **So a session does not start it, offer a table of contents for it, or
-  draft a chapter of it.** Its decisions are in `books/future-books/README.md`.
-
-  **`[STATED 2026-11-12]` It takes kind 3's place when *Python from Zero* is finished**, and this
-  is the trigger, because a decision with no trigger means no. **The moment is the owner declaring
-  the Python book finished** — the same moment that fires `books/future-books/README.md`
-  decision 22, where the CS&E on-ramp stops pointing at the roadmap page and points at the book.
-  **One moment, three consequences:** that link changes, the Python on-ramp entries drop their
-  *Coming soon*, and kind 3 above is replaced, label and description, by:
-
-  | Label, exactly | Description, exactly |
-  |---|---|
-  | `Machine Learning and Deep Learning` | The second book: everything the AI-engineering book black-boxed, including the mathematics |
-
-  **Until he says the Python book is finished, nothing moves.** A built PDF is not the trigger; his
-  word is.
+- **`[STATED 2026-12-07]` *Python from Zero* is paused and has no session kind.** The owner
+  reversed his sequential ruling of 2026-11-12 and put the new book first
+  (`books/future-books/README.md` decision 25). **Nothing in `books/python/` changes**: 51 chapters
+  stay approved and `books/python/GATES.md` stays ruled. **A session does not write a chapter of
+  it.** It restarts on his word, and it then needs a kind of its own again; the label it had was
+  `Writing Python from Zero`. **Decision 22 still holds**: when he declares that book finished, the
+  CS&E on-ramp points at it and its on-ramp entries drop their *Coming soon*.
+- **`[STATED 2026-12-07]` Classical machine learning is not started and may not be.** The owner:
+  *"I thought I will give Core ML a rest, until my interviews are done."* **So a session does not
+  start it, offer a table of contents for it, or draft a chapter of it** (decision 29). The
+  trigger is his word.
 
 **`[2026-11-12]` There are three kinds now, not six.** The owner removed the interview-prep book.
 **Folding the restyle into website work, and moving the machine-learning prohibition out of the
