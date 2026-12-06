@@ -30,8 +30,8 @@ Read these, in this order:
 | `../modern-ai-engineering-from-zero/docs/BOOK-GUIDE.md` | The chapter shape (§5), the voice (§7), labs (§9), the loop and the gates (§14). `GATES.md` cites it and does not restate it |
 | `../modern-ai-engineering-from-zero/markdown/01-what-a-model-is.md` | **The voice. Read the chapter, not a description of it** (decision 24) |
 | `../modern-ai-engineering-from-zero/markdown/08-the-maths-this-book-uses.md` | How a formula is taught to a reader who stops at formulas |
-| `docs/LEDGER-DIGEST.md` | One line on each of the finished book's 99 recorded defects, and which matter most here. **A map made by an agent, not a finding** |
-| `../modern-ai-engineering-from-zero/docs/LEDGER-DEFECTS.md` | The source of that digest. `GATES.md` cites entries by number; read each here before relying on it |
+| `docs/LEDGER-DIGEST.md` | One line on each of the finished book's 99 recorded defects. **Read sections 4 and 5 before writing any chapter**: where that book got deep learning itself wrong, and how a comparison of two models goes wrong |
+| `../modern-ai-engineering-from-zero/docs/LEDGER-DEFECTS.md` | The source of that digest, 2,375 lines. **Read it in full yourself once, before chapter 1.** The owner asked for exactly that on 2026-12-07, and reading it found what a summary had not carried. `GATES.md` cites entries by number; read each here before acting on it |
 
 ## What the next session does
 

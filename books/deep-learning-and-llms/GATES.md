@@ -14,9 +14,10 @@ that book did.**
 `../modern-ai-engineering-from-zero/docs/BOOK-GUIDE.md` and `docs/HANDOVER.md` in full; its
 chapters 1, 8 and 17 in full; its records for chapters 11 and 45; `../python/GATES.md` in full
 and seven of the Python book's twenty tool files. **`docs/LEDGER-DEFECTS.md` (99 entries) and
-`docs/AUDIT-2026-10-30.md` were read in full by an agent**, which reported every entry; the
-entry numbers cited below come from that report and each must be read at its source before it
-is relied on.
+`docs/AUDIT-2026-10-30.md` were read in full twice**: first by an agent, and then by the main
+session, after the owner said *"Read it manually by hand then, why depend for next time."* The
+second reading added the rules marked **`[from the ledger, read in full]`** below.
+`docs/LEDGER-DIGEST.md` holds one line on every entry.
 
 ---
 
@@ -69,8 +70,8 @@ every chapter.
 
 ## 3. Six rules that are new
 
-The finished book's ledger holds no lesson for these. Each is a thing that book did not have to
-face.
+The finished book's ledger holds no direct lesson for these. Each is a thing that book did not
+have to face. Where the ledger has a near lesson, the rule names the entry.
 
 ### 3.1 A lab program and its output cannot drift apart
 
@@ -82,6 +83,17 @@ program beside two-design output for that reason.
 copies the output into the chapter. **A gate fails when a program has changed since its output
 was saved.**
 
+**`[from the ledger, read in full]` Three practices that go with it:**
+
+- **Save the program's own output and nothing else.** A long run sent to the background once
+  had a setup command's message at the top of its file, and that message was pasted into a
+  chapter as output (entry 68). Send only the program to the background, and write only its
+  output to the file.
+- **After output is saved again, read the prose again.** The saved block changes and the
+  paragraph beside it does not (entry 63).
+- **Search for the number, not the sentence**, when a figure changes, and with a pattern a line
+  break cannot defeat (entries 62 and 63).
+
 ### 3.2 A trained model gives a different number on every run
 
 - Every run sets a seed.
@@ -91,6 +103,18 @@ was saved.**
   pass. It is never an exact figure that only this machine produces.
 - A sentence may quote an exact figure only when the program is deterministic. Everything else
   is described by its range (entry 63).
+
+**`[from the ledger, read in full]` Four more, each paid for once already:**
+
+- **A result must hold across seeds, not for one.** In the finished book a program's starting
+  points gave away the answer it claimed to find; started at random, it succeeded in 0 of 10
+  tries (entry 47). A seed makes a run repeatable. It does not make a result true.
+- **Check made-up data for what you did not put there.** The same entry: data meant to hold
+  twenty groups held about eleven, and only the wrong thing was checked.
+- **A difference is reported against the spread.** A win smaller than the run-to-run noise is
+  not a result (entry 67). Measure the noise before writing which model was better.
+- **A comparison changes one thing.** A difference built in because it was expected not to
+  matter is a confound, and it needs a third arm (entry 78).
 
 ### 3.3 Some runs are long
 
@@ -111,6 +135,18 @@ No tool can check a line of algebra. So **every derivation is checked by a progr
 
 The review agent is also told to work each derivation with a calculator, because the arithmetic
 gate cannot read a display equation (entry 39).
+
+**`[from the ledger, read in full]` Three limits on those checks:**
+
+- **A check must be able to fail.** Break the derivation on purpose — a wrong sign — and watch
+  the check go red before trusting it when it is green (entries 22 and 87).
+- **An exact agreement is a warning, not a result.** *"Two procedures that match to three
+  decimals are usually one procedure"* (entry 34). The hand numbers and the program must reach
+  the answer by different routes, or their agreement shows nothing. The same holds where
+  chapter 13 sets the NumPy network beside the PyTorch one.
+- **A mechanism supports what a model can do. Whether it does better needs a measurement**
+  (entry 37). A derivation's conclusion is written as narrowly as its steps. If it holds a word
+  such as *better*, *worse* or *faster*, it is a claim about an outcome and needs a run.
 
 ### 3.5 Nothing is used before it is taught
 
@@ -176,6 +212,22 @@ passed two reviews (entry 44).
 3. Name anything the chapter uses that `LEDGER-TAUGHT.md` does not show an earlier chapter
    giving the reader.
 
+**`[from the ledger, read in full]` Three rules about the reviews themselves:**
+
+- **A section written to answer a review has had one review, not two.** Name it as new in the
+  second brief, or give that section a short third reading (entry 38).
+- **A narrow pass for the one mode, once per part.** When a part is finished, one pass over it
+  briefed on *a claim wider than its support* and nothing else. The finished book found the mode
+  easier to see later than earlier, and its summaries, key terms and answers held most of the
+  cases (entry 44).
+- **Chapters written as a pair are reviewed as a pair.** Two chapters can each be sound and
+  together give the reader opposite instructions (entry 97). In this book: 38 and 39, 40 and
+  41, 54 and 55.
+
+**And one about findings**: a finding that cites another chapter is checked by opening that
+chapter. A correct classification was once replaced by a wrong one on a reviewer's unread
+citation (entry 62).
+
 ## 6. The language
 
 **The voice is *Modern AI Engineering from Zero*, chapter 1** — decision 24, and
@@ -195,15 +247,16 @@ written like this:**
 symbol, say what shape each one is, read outward from the innermost brackets, put in the
 smallest numbers that could work.
 
-**Two cautions, which are not rules.** I put three changes to the owner; he answered that he
-loves that book, so the two that would change its style are recorded as things to watch and
-nothing more:
+**Two notes, which are not new rules.** I put three changes to the owner; he answered that he
+loves that book, so the two that would change its style were dropped. What is left of them:
 
 - The closing line *"That is the whole of it"*, in several forms, appears four times in that
   book's chapters 1 and 8. Over a long book it is heard.
-- That book bolds whole sentences for emphasis, and its guide calls this house style. Its own
-  records show the cost: bold phrases reaching the index as if they were terms. `verify-index.py`
-  is the gate for that, and it stays.
+- **Bold has a rule in that book, and it is kept** (entry 33). A bold phrase of four words or
+  fewer, with no full stop, **is a new term** and goes into the index automatically. Emphasis
+  goes in a bold sentence that ends in a full stop, which the index skips, or in italics. My
+  first note here called bold emphasis a weakness of that book; reading the ledger showed the
+  book already has the rule and a gate for it, `verify-index.py`.
 
 ## 7. How the book gets written, and who is asked what
 

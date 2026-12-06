@@ -53,9 +53,12 @@ Kept because each turn was a correction, and the next session should not repeat 
 | 10 | I began the rules from the Python book's tools. He stopped it: *"I would prefer you looking at the Modern AI book, how it was built and stuff."* | **Start from the finished book.** I read its guide, handover, chapters 1 and 8, two records, and had its 99-entry defect ledger read in full |
 | 11 | He asked what I thought of that book's language. I named three weaknesses and proposed three changes | He answered *"I love the modern ai book. so keep that in mind."* Two of the three were dropped; one addition stayed |
 | 12 | The rules were agreed | Decision 40, `../GATES.md` |
+| 13 | I had given the 99-entry defect ledger to an agent to read, and wrote in the digest that I had not read it myself. He said: *"Read it manually by hand then, why depend for next time."* | **I read all of it, and the audit, the same day.** The agent's table was right. But reading found what a summary cannot carry: nine entries where that book got a point of *deep learning itself* wrong, a dozen on how a comparison of two models goes wrong, and that one of my own notes on that book's style was mistaken. `LEDGER-DIGEST.md` sections 4 and 5, and the passages marked in `../GATES.md` |
 
-**The pattern in rows 3, 4 and 10 is one fault**: I acted on my own reading where a source
-existed that I had not read. Each time the fix was to read it.
+**The pattern in rows 3, 4, 10 and 13 is one fault**: I acted on my own reading, or on someone
+else's, where a source existed that I had not read. Each time the fix was to read it. **A
+document that governs the work is read by the session doing the work.** An agent's summary of it
+is a way to find where to look, and nothing more.
 
 **He asked for plain simple language four times.** A reply that uses a term before giving it,
 or lists findings under internal names, is not an explanation to him.
@@ -194,7 +197,7 @@ the first rule.
 | `../TOC.md` | The contents, approved, with the record of both reviews |
 | `../GATES.md` | The rules |
 | `HANDOVER.md` | This file |
-| `LEDGER-DIGEST.md` | One line on each of the finished book's 99 recorded defects, and which matter most here |
+| `LEDGER-DIGEST.md` | One line on each of the finished book's 99 recorded defects. **Sections 4 and 5 are the ones to read before writing**: the entries where that book got deep learning itself wrong, and the entries on comparing two models |
 | `../../future-books/README.md` | Every decision. 25 to 40 are this book |
 | `../../modern-ai-engineering-from-zero/` | The book this one is modelled on. Its `docs/` holds how it was built |
 | `../../latex/` | The shared build |

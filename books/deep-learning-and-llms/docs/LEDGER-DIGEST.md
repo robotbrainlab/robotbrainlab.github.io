@@ -6,9 +6,15 @@ Zero* was written, and which of them matter most for this book. The source is
 `docs/AUDIT-2026-10-30.md` (274 lines).
 
 **How it was made, and how far to trust it.** On 2026-12-07 an agent read both files in full and
-reported. **I did not read the ledger myself.** So this file is a map of where to read, and
-never the finding: **read an entry at its source before relying on it.** The quotations in
-section 3 are the agent's, given as exact words from the ledger with emphasis marks removed.
+reported. The owner then said: *"Read it manually by hand then, why depend for next time."*
+**So both files were read in full by the main session the same day, all 2,375 and 274 lines**,
+and this digest was checked against them. The table in section 1 held up: no row was found
+wrong. The seven quotations in section 3 were each found in the source, word for word.
+**What the agent's report did not carry is now sections 4 and 5**, and they are the most useful
+part for this book.
+
+**It is still a digest.** A row is a few words for an entry that runs to a page. **Read an entry
+at its source before acting on it**; the practice is in the entry, not in the row.
 
 **Three things about the source file:**
 
@@ -168,7 +174,7 @@ spot stays hidden. And with no non-scope list, some reported gaps were correct d
 | Scope and the stopping rule | 12, 20, 23, 44, 71, 76 | *"Reading a round count as a verdict on scope is how a sound chapter gets cut."* (76) |
 | Mathematics, notation and arithmetic | 7, 8, 22, 25, 26, 34, 37, 39, 46, 50, 53, 60, 73, 77, 80, 83, 93, 94, 98 | *"Each is off in the last digit, each is invisible on a read-through, and each tells a reader doing exactly what the chapter asked that their own correct arithmetic disagrees with the book."* (22) |
 
-**Three notes the agent added:**
+**Three notes:**
 
 - **Entry 63 is the closest lesson to this book's training labs**, and entry 67 adds: run twice
   and compare before writing.
@@ -179,7 +185,47 @@ spot stays hidden. And with no non-scope list, some reported gaps were correct d
 
 ---
 
-## 4. What that book tried and gave up, or found wrong
+## 4. Entries whose own example is a thing this book will teach
+
+**Found by reading the ledger, not by the agent's report.** In each of these the finished book
+got a point of deep learning wrong, or nearly wrong, and wrote down how. This book teaches the
+same points at greater depth, so each is a mistake already made once on this exact ground.
+
+| Entry | What went wrong there | Where this book meets it |
+|---|---|---|
+| 25 | "Attention is blind to word order" was proved by a swap that works only if the last position is left alone. And *"neither can anything built out of attention alone"* is false: the causal mask is defined by position, so masked attention is not order-blind | Chapter 36. Its row already says *"shown without the mask"*; the chapter must also state the last-position condition |
+| 26 | *"Without the activation the stack collapses into one matrix."* The fact is true of two matrix multiplications. A transformer stack is not that: attention has a softmax in it. Doubling the input does not double the output | Chapter 5 teaches *"stacking lines gives only a line"*, which is true of the network there. **Chapter 37 must not carry that sentence over to the transformer block** |
+| 37, 44 | "Writing out the steps works *because* the output is the model's scratchpad." The mechanism supports a claim about what the model *can* do. It does not support a claim that accuracy improves; that needs a measurement. The audit found the same claim asserted in a title, a summary and an answer after the body had refused it | Chapter 54, *Writing Out the Steps*. Its row measures the difference, which is the right design. The mechanism and the measurement must be kept as two claims |
+| 34, and the audit's fix to chapter 20 | Four statistical claims were tested on data that could not refute them. *"Repeats never narrow the interval"* was false and ten chapters had cited it. And: *"two procedures that match to three decimals are usually one procedure"* | Chapter 14 owns seeds and spread, and every later comparison leans on it. **It is this book's chapter 20**: an error there is inherited by every lab |
+| 46 | The key-value cache was said to cost nearly five times the model's weights. With keys and values shared across heads, as real systems do, it costs less than the weights. The qualifier added to protect the claim refuted it | Chapter 46 calculates the cache's memory. State the configuration the figure holds for |
+| 47 | Generated data had a structure nobody put there (11 clusters, not 20), and the program's starting points gave away the answer it claimed to discover: seeded at random, it succeeded in 0 of 10 trials | Every lab on made-up data, and every lab with a seed: chapters 1, 4, 5, 14, 29, 33, 54 |
+| 22, 53, 83 | Products of rounded figures printed with the unrounded answer; Python rounding 62.5 to 62; a ratio taken from two displayed figures | Every worked example. Part I is nothing else |
+| The audit, chapter 8 | Cosine's range was stated as −1 to 1 and every vector in the chapter was non-negative, so −1 was never seen. *Transpose* was used before it was defined. One chapter wrote `ln` and a later one wrote `log` and called it the same thing. Matrix-times-vector was never worked, and a later chapter relied on it | Chapters 3, 10 and 29. Each of the four is a row for `LEDGER-TAUGHT.md` before chapter 3 is written |
+| The audit, chapter 12 | The worked example used a middle layer twice the width, against the chapter's own stated range of two and a half to four times, which made a table row false of the example. A parameter share was given with no note that most current models use a different form of the layer | Chapter 37, which counts the block's parameters and names the two current variants |
+
+## 5. Comparing two trained models: the entries on experiments
+
+**Also found by reading.** The second half of the finished book measured things, and a dozen
+entries are about how a measurement goes wrong while every number in it is real. This book
+compares models in nearly every chapter from 14 onward.
+
+| Entry | The lesson, in one line |
+|---|---|
+| 67 | A rank or a win whose margin is smaller than the run-to-run noise is not a result. Measure the noise first; print the scores beside the verdict |
+| 78 | A difference you built in because you predicted it would not matter is a confound. If your reason is something the measurement could refute, add the third arm |
+| 80 | A paired method needs a pairing that exists in the data. Sorting two groups and zipping them made an interval five times too narrow |
+| 73, 77 | Resampling the data you have cannot say what more data would show. State the condition in the sentence, not in a note |
+| 79 | More units are often cheap. But units added by the same recipe may not meet the definition the first ones met |
+| 34 | Write down what a demonstration assumes, then run it with the assumption false |
+| 86 | If the check and the thing it is scored against are the same test, the score is a definition |
+| 87 | Ask of every assertion: what change would make it fail? If the answer is "none", it is not a test |
+| 93 | A repair is held to the chapter's own standard. One repair of a statistical over-reach was itself one |
+| 82 | An empty selection must return nothing, not 0.0. A zero that means "no data" looks like a measured zero |
+| 45, 55, 66 | A program must compute the thing the sentence asserts. Ask of each strong sentence: which printed line is this? |
+
+---
+
+## 6. What that book tried and gave up, or found wrong
 
 - **Page budgets as triggers** (12). Cancelled by the owner.
 - **The stopping rule as first written** (76). "Errors in round 2 mean the chapter is too big"
@@ -197,16 +243,19 @@ spot stays hidden. And with no non-scope list, some reported gaps were correct d
 
 ---
 
-## 5. What the ledger has no lesson for
+## 7. What the ledger has no lesson for, or only a near one
 
 These are the things this book faces that the finished one did not. `../GATES.md` §3 gives a
 rule for the first six.
 
 - **Plots.** Nothing on a figure as evidence: where it came from, a stale plot after a re-run,
   a plot that disagrees with the prose.
-- **Results that differ from run to run because a model was trained.** Entry 63 covers variance
-  from calling a hosted model. Nothing covers seeds, processor against graphics processor, or
-  the reader's machine differing from the author's.
+- **Results that differ from run to run because a model was trained.** There are near lessons
+  and no direct one. Entry 63 covers variance from calling a hosted model; entry 24's second
+  instance says *"a seeded draw is not something you can reason your way to"*; entry 47 shows a
+  starting point giving the answer away; entry 67 measures noise before quoting a margin.
+  Nothing covers processor against graphics processor, or the reader's machine differing from
+  the author's.
 - **Long runs.** Entry 76 says a corrected program must be run again, and assumes a run is
   cheap.
 - **Derivations.** No tool checks a line of algebra, a sign or an index. The only defence on
