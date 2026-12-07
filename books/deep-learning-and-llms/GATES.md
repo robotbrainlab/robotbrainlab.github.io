@@ -164,8 +164,11 @@ book, and it covers notation, which that book's audit found uneven and no gate w
 - The words about a plot are written while looking at it.
 - A plot is covered by §3.1: a changed program means a new plot.
 
-**Not yet proven**: that the shared build in `../latex/` can place a picture on a page. The
-finished book has none. This is tried before chapter 1.
+**`[2026-12-07]` Proven.** The shared build places a picture on a page: a plot saved by
+`labs/ch00-build-proof/plot.py` is on the proof page, `markdown/_build-proof.md`, with its
+caption. A chapter names a plot as `![caption](../labs/chNN/name.pdf)`, a path from
+`markdown/`. The plot is a PDF, so it is drawn as lines and not as dots, and the program
+saves the same bytes on every run.
 
 ### Two smaller rules
 
@@ -177,8 +180,10 @@ finished book has none. This is tried before chapter 1.
 
 ## 4. The checks
 
-**This is the plan for the tools. None is built yet.** The finished book's suite is the
-starting point; three tools come from the Python book.
+**`[2026-12-07]` Built: 22 tools in `tools/`, each read in full before it was copied, and
+each gate proven by breaking something it should catch.** The table below was the plan and
+is now what was done. *What the build changed, and what the proving found* follows it.
+The finished book's suite was the starting point; three tools come from the Python book.
 
 | Tool | What happens to it |
 |---|---|
@@ -191,15 +196,62 @@ starting point; three tools come from the Python book.
 | `verify-code.py` | **From the Python book, and changed.** It runs a block with a `>>>` prompt and compiles the rest. It gains §3.1: a lab program must match the one its output was saved from |
 | `verify-contents.py` | **From the Python book**, with this book's eight part names |
 | `verify-outline.py`, `pages.py` | **Not kept.** The first cannot run on the shared build (`../python/GATES.md` §2.5). The second reads a page column that `TOC.md` does not have, on purpose |
-| **New: a lab gate** | §3.1 and §3.2: saved output is fresh, and a figure quoted in the chapter lies inside its saved range |
+| **New: a lab gate** | §3.1 and §3.2: saved output is fresh, and a figure quoted in the chapter lies inside its saved range. Built as `lab.py` and `verify-labs.py` |
 
 **Every gate is proven before it is trusted**: break something it should catch and watch it
 fail (`BOOK-GUIDE.md` §14.6, rule 2).
 
+### What the build changed, and what the proving found
+
+**Where the build differs from the table above**, each for a reason:
+
+- **The new lab gate is two files**: `tools/lab.py` runs a program, saves its output and
+  copies it into a chapter; `tools/verify-labs.py` is the gate. `verify-code.py` checks the
+  chapter's side: a block under a `<!-- lab: … -->` comment must equal the saved file.
+- **`verify-inputs.py` reads its mathematics list from `LEDGER-TAUGHT.md`**, as §3.5 says,
+  and keeps the finished book's jargon check with a list made for this book.
+- **Five tools are taken in the Python book's form and not the finished book's**:
+  `verify-absolutes.py`, `verify-render.py`, `verify-coverage.py`, `verify-voice.py` and
+  `check.sh`. Each is the finished book's tool plus a fix that this book needs: a count of
+  the files read, the width rule that matches the shared build, a contents list of four
+  columns, and no page window.
+- **`verify-record.py` checks the `absolutes:` number**, which the finished book only
+  described. It does **not** take the Python book's edit log.
+- **A record has one new field, `bank-questions:`**, and `verify-bank.py` reads only it.
+- **Every Python gate runs in the labs environment**, through `check-all.sh`, because the
+  book's samples import NumPy and PyTorch.
+
+**The proving: 36 deliberate breaks, made on a throwaway chapter that was deleted afterwards.
+34 were caught the first time. Two were not, and both gaps came with the copied tools.**
+Three more changes that should *not* fail were tried, and did not. Each gate was also run on
+an empty book: all eleven said they had read nothing and none printed a pass.
+
+| Gap | What it let through | The fix |
+|---|---|---|
+| `verify-arithmetic.py` tested for an operator on the raw text | Any sum written with `\times`. `2 \times 3 = 7` was reported clean. This book writes most inline sums that way | Both of its tests now read the same plain form. Run on the finished book's 58 chapter files, it checks 64 statements where the old one checked 62, and reports no false alarm |
+| `verify-bank.py` read the whole record | Any number anywhere counted as naming a question: the 12 of a timestamp, the 1 of `new-terms: 1`. A record that named no question passed | It reads the `bank-questions:` field only |
+
+**One more thing the proving found, in the record template.** `chapter.py` refuses a ticked
+box with no evidence, and it tests for evidence by looking for a dash. Nine of the
+nineteen boxes in the finished book's template hold a dash of their own, so a bare tick on
+those nine passed. **This book's
+template has no dash inside a box.**
+
+**What no tool here can do, stated once so that a pass is not read as more than it is:**
+
+- A figure the chapter does not mark with `{.lab from=…}` is not compared with any output.
+- A display equation and a line of a derivation are not evaluated (ledger entry 39).
+- A subject taught without its name, or mathematics used without its word or its command,
+  passes `verify-boundary.py` and `verify-inputs.py`.
+- A range printed by a program is not checked to be from more than one run.
+
+The first review brief tells the reviewer to check each of these four by hand.
+
 ## 5. The two reviews
 
 A review is an agent and a brief. Both briefs are taken from `../python/docs/briefs/`, which
-were themselves taken from the finished book's §14.4, and are rewritten for this book.
+were themselves taken from the finished book's §14.4, and are rewritten for this book. They
+are in `docs/briefs/`.
 
 **The mode to look hardest for stays the same**: a claim stated wider than its support. In the
 finished book a pass briefed on that one mode found 36 such claims in ten chapters that had
@@ -275,15 +327,16 @@ the whole repository and says why.
 ## 8. Before chapter 1
 
 Decision 8's two conditions are met: the contents are approved (decision 39) and the rules are
-this file. **Four things are still to do, and chapter 1 waits for them:**
+this file. **Four things stood between the rules and chapter 1. `[2026-12-07]` All four are
+done**, the same day, and `docs/HANDOVER.md` §4 says what each one found:
 
-1. **Build the tools in §4.** None exists in this folder.
-2. **Set up the build**: `book.tex` and `book-meta.tex`, and prove that a picture can be placed
-   (§3.6) and that mathematics typesets, which the shared build does for the finished book
-   through `../latex/styles/`.
-3. **Fix the software versions** (§3). One thing to check first: this machine runs Python
-   3.15, and the libraries this book needs may not support it yet.
-4. **Try the two labs `TOC.md` names**: the deeper network that trains worse, and the larger
-   model that does better on new data. If either does not appear, its row changes.
+1. **The tools in §4 are built**, and each gate is proven.
+2. **The build is set up**: `book.tex` and `book-meta.tex`. A picture is placed (§3.6) and
+   mathematics typesets, through `../latex/styles/deep-learning-and-llms.tex`.
+3. **The software versions are fixed**, in `labs/pyproject.toml`. This machine runs Python
+   3.15, and the libraries this book needs support it.
+4. **The two labs `TOC.md` names were tried**: the deeper network that trains worse, and the
+   larger model that does better on new data. Both appear, so neither row changes.
+   `docs/trials/README.md` has the figures.
 
-Then the bank's questions are written from `TOC.md`, and chapter 1 begins.
+**The bank's questions are written from `TOC.md`. Chapter 1 is next.**

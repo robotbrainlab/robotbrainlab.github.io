@@ -2,7 +2,7 @@
 
 **Status: APPROVED by the owner on 2026-12-07**, as the third draft (`../future-books/README.md`
 decision 39). **The rules are written too: `GATES.md`** (decision 40). Its §8 lists what is
-done before chapter 1.
+done before chapter 1, **and all of it is now done**.
 
 **Two independent reviews were made the same day, one of each earlier draft.** The last three
 sections say what each found and what changed. **The chapter numbers inside the two review
@@ -285,6 +285,10 @@ published model and that model first appears in chapter 49.
 - **No lab in this list has been run.** Two carry a claim that may not hold on this machine and
   are tried before chapter 1 is written: the deeper network that trains worse (21, 25), and the larger model
   that does better on new data (14). If either does not appear, its row changes to say so.
+  **`[2026-12-07]` Both were tried, on the digits, and both appear. Neither row changes.**
+  `docs/trials/README.md` has the figures and the conditions each holds under. Chapter 21's
+  row still says what to do *"if this machine cannot reach it"*; the machine reaches it, and
+  the row is left as approved.
 - ~~**The rules.**~~ **Written 2026-12-07: `GATES.md`.** They are taken from *Modern AI
   Engineering from Zero*, at the owner's direction, and not from the Python book.
 

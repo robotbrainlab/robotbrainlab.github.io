@@ -1,0 +1,147 @@
+% ================================================================
+%  book.tex - master file: the order of the book.
+%  Build:  make -C ../latex BOOK=deep-learning-and-llms
+%
+%  Each Markdown file markdown/<stem>.md becomes chapters/<stem>.tex;
+%  include it here with \input{chapters/<stem>}.
+%  Parts:  \bookpart{<roman numeral>}{<title>}{<what to ignore for now, or empty>}
+%
+%  [2026-12-07] Every chapter is listed below and COMMENTED OUT. A chapter joins the
+%  book by having its Markdown written and this line uncommented - nothing else.
+%  The eight part names and the "What to ignore for now" notes are TOC.md's
+%  (decision 38); tools/verify-contents.py holds the same eight names.
+% ================================================================
+\documentclass[10pt, twoside, openany]{book}
+\input{book-meta}
+\input{styles/deep-learning-and-llms}   % the finished book's style, plus pictures
+
+\begin{document}
+
+% The front and back matter get their own PDF bookmarks. Level -1 is the level of a
+% part, so the front matter sits beside the parts in the outline pane.
+\pdfbookmark[-1]{Cover}{bm:cover}
+\input{front/cover}
+
+\frontmatter
+\pdfbookmark[-1]{Title Page}{bm:titlepage}
+\input{front/titlepage}
+\pdfbookmark[-1]{Copyright}{bm:copyright}
+\input{front/copyright}
+\pdfbookmark[-1]{Contents}{bm:contents}
+\tableofcontents
+\toplevelchapters
+\input{front/preface}                 % includes chapters/00-preface (markdown/00-preface.md)
+\partlevels
+
+\mainmatter
+
+% ---------------------------------------------------------------- Part I
+\bookpart{I}{From One Number to a Network}
+  {PyTorch until chapter 13, and every name of a famous model. This part is one small
+   network, worked until nothing in it is hidden.}
+%\input{chapters/01-what-it-means-for-a-program-to-learn}
+%\input{chapters/02-the-slope-and-walking-downhill}
+%\input{chapters/03-vectors-and-matrices}
+%\input{chapters/04-many-parameters-at-once}
+%\input{chapters/05-the-neuron-and-why-a-straight-line-is-not-enough}
+%\input{chapters/06-a-network-computed-by-hand}
+%\input{chapters/07-backpropagation-by-hand}
+%\input{chapters/08-build-your-own-autograd}
+%\input{chapters/09-probability-and-choosing-between-classes}
+%\input{chapters/10-the-loss-for-classes}
+%\input{chapters/11-backpropagation-in-matrices}
+%\input{chapters/12-the-training-loop-in-full}
+%\input{chapters/13-the-same-network-in-pytorch}
+
+% ---------------------------------------------------------------- Part II
+\bookpart{II}{Making Training Work}
+  {colour photographs and text. Almost every experiment here uses chapter 12's digits,
+   so the only thing that changes is the idea being taught.}
+%\input{chapters/14-generalisation}
+%\input{chapters/15-regularisation}
+%\input{chapters/16-initialisation}
+%\input{chapters/17-optimisers}
+%\input{chapters/18-why-walking-downhill-arrives-anywhere}
+%\input{chapters/19-how-a-computer-stores-a-number}
+%\input{chapters/20-normalisation}
+%\input{chapters/21-residual-connections-and-depth}
+%\input{chapters/22-debugging-a-training-run}
+
+% ---------------------------------------------------------------- Part III
+\bookpart{III}{Networks for Images}
+  {text. This part teaches the first network whose shape matches its data, which is the
+   idea every later architecture rests on.}
+%\input{chapters/23-convolution-by-hand}
+%\input{chapters/24-a-convolutional-network}
+%\input{chapters/25-deeper-convolutional-networks}
+%\input{chapters/26-what-a-trained-network-has-learned}
+
+% ---------------------------------------------------------------- Part IV
+\bookpart{IV}{The Bridge: Language as a Prediction Problem}
+  {the transformer. This part turns text into numbers, builds a language model, finds
+   what it cannot do, and answers that --- four times. Attention arrives last, as an answer.}
+%\input{chapters/27-tokens}
+%\input{chapters/28-the-smallest-language-model}
+%\input{chapters/29-embeddings-and-why-the-geometry-carries-meaning}
+%\input{chapters/30-a-neural-language-model}
+%\input{chapters/31-recurrent-networks}
+%\input{chapters/32-the-lstm-and-why-it-was-needed}
+%\input{chapters/33-sequence-to-sequence-and-the-first-attention}
+
+% ---------------------------------------------------------------- Part V
+\bookpart{V}{The Transformer}
+  {long training runs on real text, and anything about speed. This part builds the model
+   and proves each piece by hand.}
+%\input{chapters/34-attention-built}
+%\input{chapters/35-self-attention-masks-and-heads}
+%\input{chapters/36-how-position-reaches-the-model}
+%\input{chapters/37-the-block}
+%\input{chapters/38-a-gpt-assembled}
+%\input{chapters/39-encoders-decoders-and-the-three-families}
+
+% ---------------------------------------------------------------- Part VI
+\bookpart{VI}{Train It and Run It}
+  {changing what the model does. Every chapter here is a lab on the model chapter 38
+   built, of about ten million parameters.}
+%\input{chapters/40-the-training-loop-for-text}
+%\input{chapters/41-pretraining}
+%\input{chapters/42-measuring-what-you-built}
+%\input{chapters/43-what-changes-with-size}
+%\input{chapters/44-mixture-of-experts}
+%\input{chapters/45-generation}
+%\input{chapters/46-the-key-value-cache}
+%\input{chapters/47-serving-many-requests}
+%\input{chapters/48-quantisation}
+
+% ---------------------------------------------------------------- Part VII
+\bookpart{VII}{Change It}
+  {nothing. This part runs on the published GPT-2 small weights, loaded into chapter 38's
+   own code, so the model being changed is still one you wrote.}
+%\input{chapters/49-fine-tuning-to-classify}
+%\input{chapters/50-fine-tuning-to-follow-instructions}
+%\input{chapters/51-lora}
+%\input{chapters/52-preference-optimisation}
+%\input{chapters/53-distillation}
+%\input{chapters/54-writing-out-the-steps}
+%\input{chapters/55-learning-from-the-prompt}
+
+% ---------------------------------------------------------------- Part VIII
+\bookpart{VIII}{What Next}{}
+%\input{chapters/56-what-this-book-did-not-teach}
+%\input{chapters/57-what-to-read-next}
+
+% ---------------------------------------------------------------- Appendices
+\appendix
+%\input{chapters/A-cheat-sheet}
+%\input{chapters/B-interview-bank}
+%\input{chapters/C-glossary}           % the glossary is the last appendix
+
+\backmatter
+% Puts the index at the top level of the outline, so it does not nest under Part VIII.
+\toplevelchapters
+\printindex
+
+\pdfbookmark[-1]{Back Cover}{bm:backcover}
+\input{front/backcover}
+
+\end{document}

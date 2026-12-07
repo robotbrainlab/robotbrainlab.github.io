@@ -24,7 +24,8 @@ Read these, in this order:
 | Read | For |
 |---|---|
 | `docs/HANDOVER.md` | **The state and the history.** What is done, what happened on 2026-12-07 and what each correction taught, the next actions with what is known about each, and what is still open |
-| `GATES.md` | **The rules.** What is kept from the finished book, the first rule, the six new rules, and §8, which lists what must be done before chapter 1 |
+| `GATES.md` | **The rules.** What is kept from the finished book, the first rule, the six new rules, and §4, which says what each tool checks and what no tool can check |
+| `LEDGER-TAUGHT.md` | **What the reader has been given, and when.** A table of every piece of mathematics and every symbol with the chapter that introduces it, which a gate reads; and the "Do not" rows |
 | `TOC.md` | The contents, approved. Its last three sections record two independent reviews and what each changed |
 | `../future-books/README.md` | Every decision. **Decisions 25 to 40 are this book.** Its first section says which older decisions they reverse or narrow |
 | `../modern-ai-engineering-from-zero/docs/BOOK-GUIDE.md` | The chapter shape (§5), the voice (§7), labs (§9), the loop and the gates (§14). `GATES.md` cites it and does not restate it |
@@ -35,9 +36,33 @@ Read these, in this order:
 
 ## What the next session does
 
-**`GATES.md` §8 names four things that come before chapter 1.** Do them in its order: build the
-tools, set up the build, fix the software versions, try the two labs. Then write the interview
-bank's questions from `TOC.md`. Then chapter 1.
+**`[2026-12-07]` Everything that came before chapter 1 is done**: the tools, the build, the
+software versions, the two trial labs, and the interview bank's questions. `docs/HANDOVER.md`
+§4 says what each one found. **The next action is chapter 1, *What It Means for a Program to
+Learn*.**
+
+**Three things the session that writes chapter 1 reads first, because the session that built
+the tools did not read them:**
+
+1. `../modern-ai-engineering-from-zero/markdown/01-what-a-model-is.md`, in full. It is the voice.
+2. `../modern-ai-engineering-from-zero/markdown/08-the-maths-this-book-uses.md`, in full. It is
+   how a formula is taught.
+3. `../modern-ai-engineering-from-zero/docs/LEDGER-DEFECTS.md`, in full, once. The owner asked
+   for exactly that on 2026-12-07.
+
+**Then the loop, which is a driver and not a habit:**
+
+```bash
+python3 tools/chapter.py begin 01-what-it-means-for-a-program-to-learn   # BEFORE the chapter file exists
+python3 tools/lab.py run labs/ch01/<program>.py                          # the program before the words
+python3 tools/lab.py embed markdown/01-what-it-means-for-a-program-to-learn.md
+python3 tools/chapter.py written  01-what-it-means-for-a-program-to-learn
+python3 tools/chapter.py reviewed 01-what-it-means-for-a-program-to-learn
+bash tools/check-all.sh 2>&1 | grep -E 'FAIL|GATES'                      # never a tail
+```
+
+The record that `begin` opens is the checklist. `docs/briefs/` holds the two review briefs.
+The chapter's file name must be the one `book.tex` already lists, commented out.
 
 ## The rules that are easy to break
 
@@ -56,7 +81,12 @@ bank's questions from `TOC.md`. Then chapter 1.
 - **Page counts never decide scope** (decision 14). `TOC.md` has no page column on purpose.
 - **Read. Do not substitute a search, a pattern or a count for reading.**
   `../../.claude/CLAUDE.md` makes this a standing rule for the whole repository.
-- **An edit that removes text quotes the text it removes.** Same file, same standing.
+- **An edit that removes text quotes the text it removes.** Same file, same standing. Use the
+  Edit tool or `tools/patch.py`. A hook refuses `sed -i` and a script that reads a file and
+  writes it back. It stopped two such commands while the tools were being built; it was
+  right both times.
+- **The shared build in `../latex/` serves every book.** This book's style is
+  `../latex/styles/deep-learning-and-llms.tex`. Add to that file. Do not edit `preamble.tex`.
 - **The owner is never handed an unrecommended list.** Propose, with a reason for each item,
   and he rules.
 - **The repository is public.** Scan for secrets before every commit. Push only through the

@@ -52,9 +52,10 @@ why there are three kinds and not six — see the note at the end of this sectio
    `books/deep-learning-and-llms/`. **It governs itself** — go straight to
    `books/deep-learning-and-llms/CLAUDE.md`. The contents are approved (57 chapters in eight
    parts, decision 39) and the rules are written (`GATES.md`, decision 40), so both of decision
-   8's conditions are met. **No chapter exists.** **The next action is `GATES.md` §8**: four
-   things to do before chapter 1 — build the tools, set up the build, fix the software versions,
-   and try two labs. **It is modelled on *Modern AI Engineering from Zero*, not on the Python
+   8's conditions are met. **No chapter exists.** `[2026-12-07]` **The four things `GATES.md` §8 put before
+   chapter 1 are done** — the tools are built and proven, the book builds, the software
+   versions are fixed, and the two labs were tried — and the interview bank's questions are
+   written. **The next action is chapter 1**; the book's own `CLAUDE.md` says how to start it. **It is modelled on *Modern AI Engineering from Zero*, not on the Python
    book**; the owner said so on 2026-12-07. Nothing about the website.
 
 **Three things that are NOT session kinds, and why:**

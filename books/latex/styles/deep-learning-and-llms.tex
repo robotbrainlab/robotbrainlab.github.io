@@ -1,0 +1,19 @@
+% ================================================================
+%  deep-learning-and-llms.tex - the preamble for Deep Learning and LLMs from Zero.
+%
+%  [2026-12-07] This book is modelled on Modern AI Engineering from Zero and keeps its
+%  design exactly, so this file LOADS that book's style and adds to it. It does not copy
+%  it: two copies of a 26 KB preamble drift apart. What that style gives this book:
+%  amsmath, unicode-math and Garamond-Math (the shared preamble.tex has none of them, and
+%  loads amssymb, which cannot sit beside unicode-math), graphicx, float and caption.
+%
+%  The shared preamble.tex is NOT edited. A change there changes every book.
+% ================================================================
+\input{styles/modern-ai-engineering-from-zero}
+
+% ---- Pictures ---------------------------------------------------
+% A chapter names a plot as  ![caption](../labs/chNN/name.pdf)  - a path from markdown/ to
+% the file the lab program saved (GATES.md section 3.6). pandoc and filter.lua read that
+% path from markdown/. LaTeX runs in the book folder, one level up, so it is told to look
+% from markdown/ too. Without this line the picture is found by the filter and not by TeX.
+\graphicspath{{markdown/}}
