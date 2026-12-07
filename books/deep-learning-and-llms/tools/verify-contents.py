@@ -95,6 +95,12 @@ def main():
         problems.append("a section appears before any chapter")
 
     found_parts = [t.split(".", 1)[-1].strip() for k, t in rows if k == "part"]
+    # [2026-12-07] Once an appendix is switched on in book.tex, the style writes one more
+    # line at the level of a part: "Appendices". It is not a ninth part, and it may only
+    # come last. The gate came from a book with no appendix yet, so it had never met this
+    # line, and it failed a correct book the first time chapter 1 switched the appendices on.
+    if found_parts and found_parts[-1] == "Appendices":
+        found_parts = found_parts[:-1]
     if found_parts != PARTS:
         problems.append(f"the parts are {found_parts}, not the eight names in TOC.md "
                         f"(decision 38): {PARTS}")

@@ -10,7 +10,8 @@ match this file. Say that this file looks out of date, and ask.
 
 One book in three stages: core deep learning, the bridge through language modelling, then LLMs.
 It ends with the reader pretraining a small GPT on his own machine and then changing a published
-one. **57 chapters in eight parts, approved on 2026-12-07. No chapter is drafted.**
+one. **57 chapters in eight parts, approved on 2026-12-07.** `[2026-12-07]` **Chapter 1 is
+written, reviewed twice and closed. Chapter 2 is next.**
 
 **The book this one is modelled on is *Modern AI Engineering from Zero***, in
 `../modern-ai-engineering-from-zero/`. The owner: *"I love the modern ai book. so keep that in
@@ -36,29 +37,36 @@ Read these, in this order:
 
 ## What the next session does
 
-**`[2026-12-07]` Everything that came before chapter 1 is done**: the tools, the build, the
-software versions, the two trial labs, and the interview bank's questions. `docs/HANDOVER.md`
-§4 says what each one found. **The next action is chapter 1, *What It Means for a Program to
-Learn*.**
+**`[2026-12-07]` Chapter 1 is closed, and the suite ends `ALL GATES PASS`.** `docs/HANDOVER.md`
+§8 says how it was made and what it taught. **The next action is chapter 2, *The Slope, and
+Walking Downhill*.**
 
-**Three things the session that writes chapter 1 reads first, because the session that built
-the tools did not read them:**
+**Before chapter 2, read chapter 1 itself and its row in `LEDGER-TAUGHT.md`.** Chapter 2 opens
+where chapter 1 stopped: the loss against the slope is a bowl, and trying every value cannot
+find its bottom for a model with many parameters. Three things chapter 1 fixed for it:
 
-1. `../modern-ai-engineering-from-zero/markdown/01-what-a-model-is.md`, in full. It is the voice.
-2. `../modern-ai-engineering-from-zero/markdown/08-the-maths-this-book-uses.md`, in full. It is
-   how a formula is taught.
-3. `../modern-ai-engineering-from-zero/docs/LEDGER-DEFECTS.md`, in full, once. The owner asked
-   for exactly that on 2026-12-07.
+1. **The example is the six taxi trips** in `labs/ch01/trips.py`, and the best line found is
+   a slope of 1.97 with a starting height of 3.12. Chapter 2 holds one parameter still, as
+   chapter 1's second picture already does.
+2. **The loss has no factor of 1/2, and it is written with three dots, not a sum sign.** The
+   sum sign belongs to chapter 3. Chapter 2 may not use it.
+3. **Every figure in chapter 1 is exact, because its programs draw no random numbers.**
+   Chapter 2 is the same kind until something is drawn at random.
 
-**Then the loop, which is a driver and not a habit:**
+**The reading that every session does first is in the table above. The finished book's defect
+ledger was read in full on 2026-12-07 by the session that wrote chapter 1**; a later session
+reads `docs/LEDGER-DIGEST.md` §4 and §5, and each entry it acts on at its source.
+
+**The loop, which is a driver and not a habit:**
 
 ```bash
-python3 tools/chapter.py begin 01-what-it-means-for-a-program-to-learn   # BEFORE the chapter file exists
-python3 tools/lab.py run labs/ch01/<program>.py                          # the program before the words
-python3 tools/lab.py embed markdown/01-what-it-means-for-a-program-to-learn.md
-python3 tools/chapter.py written  01-what-it-means-for-a-program-to-learn
-python3 tools/chapter.py reviewed 01-what-it-means-for-a-program-to-learn
-bash tools/check-all.sh 2>&1 | grep -E 'FAIL|GATES'                      # never a tail
+python3 tools/chapter.py begin 02-the-slope-and-walking-downhill   # BEFORE the chapter file exists
+python3 tools/lab.py run labs/ch02/<program>.py                    # the program before the words
+python3 tools/lab.py embed markdown/02-the-slope-and-walking-downhill.md
+python3 tools/chapter.py written  02-the-slope-and-walking-downhill
+python3 tools/chapter.py reviewed 02-the-slope-and-walking-downhill
+python3 tools/glossary.py && python3 tools/cheatsheet.py           # after any change to a chapter
+bash tools/check-all.sh 2>&1 | grep -E 'FAIL|GATES'                # never a tail
 ```
 
 The record that `begin` opens is the checklist. `docs/briefs/` holds the two review briefs.

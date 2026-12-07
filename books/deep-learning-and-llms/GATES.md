@@ -237,6 +237,18 @@ nineteen boxes in the finished book's template hold a dash of their own, so a ba
 those nine passed. **This book's
 template has no dash inside a box.**
 
+**`[2026-12-07]` Two more gates were wrong, and chapter 1 found them by being the first real
+input.** Both came from the Python book, which has no mathematics and no appendix yet:
+
+| Gate | What it did | The fix |
+|---|---|---|
+| `verify-render.py` | Counted a display formula as code, and failed chapter 1's first formula for being 91 characters wide in the source | A `{=latex}` block is typeset, so its source width is not checked |
+| `verify-contents.py` | Failed a correct book when the appendices were switched on, because the style adds an "Appendices" line at the level of a part | A last "Appendices" line is allowed, and only last |
+
+Each fix was proven: the gate passes the correct input, and still fails a real break. **Expect
+a third.** A gate that fails is a claim, and the first question is whether the gate or the
+text is wrong (ledger entry 11).
+
 **What no tool here can do, stated once so that a pass is not read as more than it is:**
 
 - A figure the chapter does not mark with `{.lab from=…}` is not compared with any output.

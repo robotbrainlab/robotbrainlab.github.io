@@ -109,6 +109,12 @@ def check(path):
         text = "\n".join(t for _n, t in body)
         if any(c in text for c in BOX_CHARS):
             continue                      # a diagram: the build sizes it to fit
+        # [2026-12-07] A ```{=latex} block is raw LaTeX for a display formula. It is
+        # typeset, not printed as it is typed, so its source width means nothing on the
+        # page. The gate taken from the Python book counted it as code and failed chapter
+        # 1's first formula at 91 characters. That book has no mathematics.
+        if lang8.startswith("{=latex}"):
+            continue
         is_code = lang8 not in ("", "text", "output", "plain")
         limit = CODE_LIMIT if is_code else TEXT_LIMIT
         what = (lang8 + " code") if is_code else "output"

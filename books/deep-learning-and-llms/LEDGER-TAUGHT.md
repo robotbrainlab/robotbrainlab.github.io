@@ -38,9 +38,9 @@ is what checks them. A gate that cries wolf is a gate nobody reads.
 
 | Ch | What | Words the gate looks for | Commands the gate looks for |
 |---|---|---|---|
-| 1 | A function; a mean; a square; the sum sign | mean squared error | `\sum` |
+| 1 | A function; a mean; a square; a subscript (`y_1`); the hat (`\hat{y}`) | mean squared error | |
 | 2 | The derivative, from zero | derivative | `\frac{d`; `\lim` |
-| 3 | Vectors, matrices, the dot product, the length of a vector, the transpose | dot product; transpose; matrix multiplication | `\mathbf`; `\begin{bmatrix}`; `\top`; `\lVert` |
+| 3 | Vectors, matrices, the dot product, the length of a vector, the transpose; the sum sign | dot product; transpose; matrix multiplication | `\mathbf`; `\begin{bmatrix}`; `\top`; `\lVert`; `\sum` |
 | 4 | Partial derivatives; the gradient | partial derivative; gradient | `\partial`; `\nabla` |
 | 5 | The exponential and the number e | exponential; sigmoid; tanh | `\exp`; `e^{`; `\tanh` |
 | 7 | The chain rule; the derivative of the exponential | chain rule | |
@@ -59,8 +59,11 @@ is what checks them. A gate that cries wolf is a gate nobody reads.
 
 **Four choices in that table are mine, and `TOC.md` does not make them:**
 
-- **The sum sign is given to chapter 1.** Mean squared error needs it, and school algebra does
-  not include it.
+- **The sum sign is given to chapter 3.** The first draft gave it to chapter 1, for mean
+  squared error. Chapter 1 was then written without it: it writes the loss out with three
+  dots, which a reader with school algebra can read, and keeps its new notation to a
+  subscript and a hat. The sum sign arrives with the dot product, which is a sum.
+  **Chapter 2 may not use it.**
 - **The transpose is given to chapter 3.** The finished book used it before defining it (see
   *Do not*, below).
 - **`\ln` and `\log` are one row.** The chapter that introduces the logarithm must choose one
@@ -94,7 +97,6 @@ acting on a row.
 
 ## What each finished chapter taught
 
-**Empty.** No chapter is written. The first row is added when chapter 1 closes.
-
 | Ch | Taught, in the words used | A later chapter must NOT |
 |---|---|---|
+| 1 | **The example**: six taxi trips, distance in and fare out, in `labs/ch01/trips.py`. **Terms**: example, input, label, supervised learning, function, model, parameter, slope, starting height, prediction, error (prediction minus label), square, mean, loss, mean squared error (MSE), training (also *fitting*), linear regression. **Symbols**: `x` input, `y` label, `ŷ` prediction, `w` slope, `b` starting height, `n` the number of examples, `L` the loss, a subscript for "which example". **The loss is written out with three dots, with no sum sign and no factor of 1/2.** **Found**: line A (0, 11) loss 21.99; line B (2, 3) loss 0.0567; best of 241,001 lines tried: slope 1.97, height 3.12, loss 0.0508. **The search is "trying values"**: the chapter never says how to find the bottom any other way. It shows the loss against the slope as a bowl, with the height held still | **Do not** say the search found *the* best line or *the* lowest loss: it found the best of the lines tried, and the chapter says so four times. **Do not** say the examples alone chose the numbers: the step of the search chose among them too. **Do not** call 2 and 3 the answer the search should have reached: the data were made from 2 and 3 and the best line found is not that one. **Do not** re-teach the mean, the square or the loss. **Do not** assume the reader has seen the sum sign, the word *weight* explained, the word *bias*, or a loss with 1/2 in it: chapter 1 promised chapter 5 for the first two. **Do not** say squared error is the only loss: chapter 1 names the absolute error in one sentence and points at chapter 10 |

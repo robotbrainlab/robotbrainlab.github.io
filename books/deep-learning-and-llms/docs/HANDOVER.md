@@ -6,6 +6,9 @@ everything, we will start in some days."*
 **Updated the same day, in a second sitting**, after the owner said: *"Do all the required
 things before we start the book!"* Sections 1, 4, 5 and 7 changed. Section 3 has two new rows.
 
+**Updated again the same day, in a third sitting**, after he said: *"Start chapter 1."*
+Section 8 is new, and section 1 says chapter 1 is closed.
+
 Read `../CLAUDE.md` first. This file is the state and the history; that file is the instructions.
 
 ---
@@ -21,7 +24,7 @@ Read `../CLAUDE.md` first. This file is the state and the history; that file is 
 | The software versions | **Fixed.** `../labs/pyproject.toml` and `uv.lock` |
 | The two trial labs | **Run.** `trials/`. Both effects appear on this machine |
 | The interview bank's questions | **Written.** `../markdown/B-interview-bank.md`, 138 questions |
-| Chapters | **None written.** The preface is a placeholder |
+| Chapters | `[2026-12-07, third sitting]` **Chapter 1 is written, reviewed twice and closed.** 20 printed pages. The preface is written. `bash tools/check-all.sh` ends `ALL GATES PASS`. Section 8 has the account. **Chapter 2 is next** |
 
 Both conditions of decision 8 are met. `[2026-12-07, second sitting]` **The work in section 4
 is done, and nothing blocks chapter 1.** Section 4 now records what each step found.
@@ -120,8 +123,9 @@ make -C books/latex BOOK=deep-learning-and-llms     # from the repository root
   plot saved by a lab program is on the page with its caption.
 - **The proof is `../markdown/_build-proof.md`.** The build skips a file whose name starts
   with an underscore; the file says how to build it again. Both pages were looked at.
-- **The preface is a placeholder**, as the Python book's is. It is replaced before chapter 1.
-  It must name the machine and the versions in 4.3.
+- **The preface is written** (third sitting). It names the machine and the versions in 4.3.
+  The finished book's own preface is still a placeholder, so there was no form to copy; the
+  five headings are the shared template's.
 
 ### 4.3 The software versions
 
@@ -178,13 +182,7 @@ none, on purpose. Each row is `| number | question | one chapter number |`, beca
 from the finished chapters. The bank is not yet in `../book.tex`: its line is commented out
 with the other appendices.
 
-**NEXT: chapter 1.** `../CLAUDE.md`, *What the next session does*, has the commands and the
-three things to read first. Before the chapter itself:
-
-1. **Replace the placeholder preface**, after reading the finished book's chapter 1 for the
-   voice and its preface for the form. Name the machine and the versions of 4.3.
-2. **Decide chapter 1's data.** It fits a straight line to examples; made-up data needs a
-   seed and a check that it holds what was meant (ledger entry 47).
+**Chapter 1 followed, in a third sitting the same day. Section 8 has it.**
 
 ## 5. Still open
 
@@ -258,6 +256,8 @@ the first rule.
 
 ## 7. Where everything is
 
+(Section 8, *Chapter 1*, follows this table.)
+
 | Path | What |
 |---|---|
 | `../CLAUDE.md` | Instructions for a session on this book |
@@ -276,3 +276,73 @@ the first rule.
 | `../../future-books/README.md` | Every decision. 25 to 40 are this book |
 | `../../modern-ai-engineering-from-zero/` | The book this one is modelled on. Its `docs/` holds how it was built |
 | `../../latex/` | The shared build |
+
+## 8. Chapter 1 — written, reviewed twice and closed on 2026-12-07
+
+The owner: *"Start chapter 1."* It was done in a third sitting the same day.
+
+### The state
+
+| Thing | Where | State |
+|---|---|---|
+| The chapter | `../markdown/01-what-it-means-for-a-program-to-learn.md` | Closed. 20 printed pages. Its record holds the fingerprint |
+| Its lab | `../labs/ch01/` | Five programs and a helper, every one run by `lab.py`, all fresh |
+| Its record | `../records/01-what-it-means-for-a-program-to-learn.md` | Every box ticked with evidence, both review verdicts in full |
+| The preface | `../markdown/00-preface.md` | Written |
+| Appendices A and C | `../markdown/A-cheat-sheet.md`, `C-glossary.md` | Generated from chapter 1: 4 items, 17 terms. **Never edit them by hand** |
+| The suite | `bash tools/check-all.sh` | `ALL GATES PASS` |
+
+### What the chapter is
+
+Six made-up taxi trips, and a straight line fitted to them by trying values. The trips are
+typed, not drawn at random, so every figure is exact and every reader gets the same ones.
+
+**The example was shaped against three wrong lessons**, and the record says which:
+
+- *"Errors that add up to zero mean a good line."* Line A, a flat line at the average fare,
+  is wrong on every trip and its errors add up to exactly zero.
+- *"The best line has no error."* The lowest loss found is 0.0508, not 0.
+- *"The search returns the rule that made the data."* The fares were made from "2 a
+  kilometre plus 3". The search returns 1.97 and 3.12, which fits those six trips better.
+
+**One thing was found by reading the output before writing, and was not planned**: line B's
+errors add up to zero as well. Both lines pass through the average distance and the average
+fare. The chapter uses it: adding up the errors gave the same verdict to the worst line and
+to a good one.
+
+### What happened, and what each step taught
+
+| Step | What happened | What it taught |
+|---|---|---|
+| 1 | I read the finished book's chapter 1, chapter 8 and all 2,375 lines of its defect ledger before writing | The ledger's most repeated cause is a sentence about output written without looking at the output. So the five programs were written and run first, and the prose was written from the saved files |
+| 2 | The first build failed a gate on the chapter's first formula | **`verify-render.py` was wrong, not the chapter.** It came from a book with no mathematics and counted a display formula as code. Fixed, and proven by a break |
+| 3 | The first review found no teaching error and ten overstatements, two of them in the Review Answers | **Every one was "a claim one notch wider than its support"**, the mode `../GATES.md` §5 names. A chapter with correct arithmetic throughout still had ten |
+| 4 | One detail of one finding was false. The reviewer said the wrongly entered trip has the largest error after fitting again | **I computed it before accepting it: the largest error is on a different trip.** A finding is a claim |
+| 5 | The second review found that four of my fixes had left the same claim standing elsewhere, and that one new sentence of mine was wrong in two ways | **A fix is a first draft of a claim.** The survivors were in the opening, the Review Answers and a definition, each in different words from the sentence I had fixed |
+| 6 | Switching the appendices on failed a second gate | **`verify-contents.py` was wrong too.** With an appendix on, the style adds an "Appendices" line at the level of a part. The gate had never met one |
+| 7 | I wrote "17 of 21 passages landed cleanly" in the record without counting. It was 15 | **A count in a record is computed too.** Corrected in the record |
+
+**The limit to be honest about**: the standard-book section, *Dive into Deep Learning* on
+linear regression, was read after the draft and through an agent's report, not before and
+not by me in full. The record says so. It agreed with the chapter on every point checked.
+**Chapter 2 should read its source before writing.**
+
+### What chapter 2 inherits
+
+- **The six trips, and the bowl.** Chapter 1's second picture holds the starting height at
+  3.12 and plots the loss against the slope. Chapter 2's row holds one parameter still too.
+- **The count that opens it**: 241,001 lines tried for two parameters, and 64,481,201 for
+  three at 401 values each.
+- **No factor of 1/2 in the loss.** The standard book uses one, to tidy the derivative.
+  Chapter 2 meets the derivative of the loss and must say which form it uses, and why.
+- **No sum sign yet.** `../LEDGER-TAUGHT.md` gives it to chapter 3.
+- **The lab pattern**: files typed into `~/sandbox/chNN`, plain `python3` where no package is
+  needed, and `uv run --with matplotlib==3.11.2 python plot.py` where one is.
+- **How the pages were looked at**: `pdftoppm` at 75 dots an inch, six pages to a sheet.
+
+### Still open after chapter 1
+
+- **The owner has not read chapter 1.** He is not asked to approve each chapter
+  (`../GATES.md` §7), and Part I is delivered as a PDF when it is finished (decision 26).
+- **The session menu's description** in `../../../.claude/CLAUDE.md` said *no chapter drafted
+  yet*. I changed it to *writing has started*, to keep it true. That wording is his.
