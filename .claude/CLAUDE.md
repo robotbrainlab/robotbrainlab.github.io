@@ -55,7 +55,7 @@ why there are three kinds and not six — see the note at the end of this sectio
    8's conditions are met. `[2026-12-07]` **The four things `GATES.md` §8 put before
    chapter 1 are done** — the tools are built and proven, the book builds, the software
    versions are fixed, and the two labs were tried — and the interview bank's questions are
-   written. **Chapter 1 is written, reviewed twice and closed.** The book's own `CLAUDE.md`
+   written. **Chapter 1 is written, reviewed twice and closed**, and `[2026-12-08]` so is chapter 2. The book's own `CLAUDE.md`
    names the next chapter and says how to start it. **The menu's description for this book
    said *no chapter drafted yet*; I changed it to *writing has started* so that it stays
    true as chapters land. The owner has not confirmed that wording.** **It is modelled on *Modern AI Engineering from Zero*, not on the Python

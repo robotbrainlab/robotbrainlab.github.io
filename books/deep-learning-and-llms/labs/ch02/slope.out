@@ -1,0 +1,32 @@
+the loss at w = 1: 20.4111
+measured, with smaller and smaller steps:
+       step h    rise / h
+       0.1000    -39.8400
+       0.0100    -41.7900
+       0.0010    -41.9850
+       0.0001    -42.0045
+
+from the formula, at w = 1:
+    km    fare   error   2 x error x km
+     1     5.2   -1.08            -2.16
+     2     6.8   -1.68            -6.72
+     3     9.1   -2.98           -17.88
+     4    11.3   -4.18           -33.44
+     6    14.6   -5.48           -65.76
+     8    19.0   -7.88          -126.08
+  added up:                   -252.04
+  divided by 6 trips:         -42.0067
+
+the slope of the loss at five values of w:
+       w   slope of the loss
+    0.00            -85.3400   the loss falls
+    1.00            -42.0067   the loss falls
+    1.97              0.0267   nearly flat
+    3.00             44.6600   the loss rises
+    4.00             87.9933   the loss rises
+
+result measured-at-1: -42.0045
+result formula-at-1: -42.0067
+result gap-at-1: 0.0022
+result formula-at-3: 44.6600
+result formula-at-best: 0.0267

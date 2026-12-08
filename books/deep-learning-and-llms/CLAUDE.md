@@ -10,8 +10,8 @@ match this file. Say that this file looks out of date, and ask.
 
 One book in three stages: core deep learning, the bridge through language modelling, then LLMs.
 It ends with the reader pretraining a small GPT on his own machine and then changing a published
-one. **57 chapters in eight parts, approved on 2026-12-07.** `[2026-12-07]` **Chapter 1 is
-written, reviewed twice and closed. Chapter 2 is next.**
+one. **57 chapters in eight parts, approved on 2026-12-07.** `[2026-12-08]` **Chapters 1 and 2 are
+written, reviewed twice and closed. Chapter 3 is next.**
 
 **The book this one is modelled on is *Modern AI Engineering from Zero***, in
 `../modern-ai-engineering-from-zero/`. The owner: *"I love the modern ai book. so keep that in
@@ -37,34 +37,39 @@ Read these, in this order:
 
 ## What the next session does
 
-**`[2026-12-07]` Chapter 1 is closed, and the suite ends `ALL GATES PASS`.** `docs/HANDOVER.md`
-§8 says how it was made and what it taught. **The next action is chapter 2, *The Slope, and
-Walking Downhill*.**
+**`[2026-12-08]` Chapters 1 and 2 are closed, and the suite ends `ALL GATES PASS`.**
+`docs/HANDOVER.md` §8 and §9 say how each was made and what it taught. **The next action is
+chapter 3, *Vectors and Matrices*.**
 
-**Before chapter 2, read chapter 1 itself and its row in `LEDGER-TAUGHT.md`.** Chapter 2 opens
-where chapter 1 stopped: the loss against the slope is a bowl, and trying every value cannot
-find its bottom for a model with many parameters. Three things chapter 1 fixed for it:
+**Before chapter 3, read chapters 1 and 2 themselves and their rows in `LEDGER-TAUGHT.md`,
+"Do not" items included.** What they fix for chapter 3:
 
-1. **The example is the six taxi trips** in `labs/ch01/trips.py`, and the best line found is
-   a slope of 1.97 with a starting height of 3.12. Chapter 2 holds one parameter still, as
-   chapter 1's second picture already does.
-2. **The loss has no factor of 1/2, and it is written with three dots, not a sum sign.** The
-   sum sign belongs to chapter 3. Chapter 2 may not use it.
-3. **Every figure in chapter 1 is exact, because its programs draw no random numbers.**
-   Chapter 2 is the same kind until something is drawn at random.
+1. **The example so far is six taxi trips** in `labs/ch01/trips.py`. Chapter 2 moved one
+   parameter, `w`, with the starting height held at 3.12, and told the reader that its test
+   cannot be complete until both parameters move. **That debt is chapter 4's, not chapter
+   3's.** Chapter 3 is the mathematics chapter between them.
+2. **The sum sign arrives in chapter 3**, with the dot product. Chapters 1 and 2 wrote every
+   sum out with three dots. Chapter 3 also owns the transpose, and two "Do not" rows wait
+   for it: define the transpose before using it, and work matrix-times-vector with numbers.
+3. **Chapter 3 is the first to use NumPy** (`TOC.md`: "NumPy arrays, shapes, and why the
+   loop disappears"). It is already in `labs/pyproject.toml`. The lab pattern for a package
+   is `uv run --with numpy==2.5.5 python <program>.py`, as chapters 1 and 2 did for
+   Matplotlib.
+4. **Every figure so far is exact, because no program draws a random number.**
 
 **The reading that every session does first is in the table above. The finished book's defect
 ledger was read in full on 2026-12-07 by the session that wrote chapter 1**; a later session
-reads `docs/LEDGER-DIGEST.md` §4 and §5, and each entry it acts on at its source.
+reads `docs/LEDGER-DIGEST.md` §4 and §5, and each entry it acts on at its source. **Read the
+chapter's standard-book source before writing, and say in the record how it was read.**
 
 **The loop, which is a driver and not a habit:**
 
 ```bash
-python3 tools/chapter.py begin 02-the-slope-and-walking-downhill   # BEFORE the chapter file exists
-python3 tools/lab.py run labs/ch02/<program>.py                    # the program before the words
-python3 tools/lab.py embed markdown/02-the-slope-and-walking-downhill.md
-python3 tools/chapter.py written  02-the-slope-and-walking-downhill
-python3 tools/chapter.py reviewed 02-the-slope-and-walking-downhill
+python3 tools/chapter.py begin 03-vectors-and-matrices   # BEFORE the chapter file exists
+python3 tools/lab.py run labs/ch03/<program>.py          # the program before the words
+python3 tools/lab.py embed markdown/03-vectors-and-matrices.md
+python3 tools/chapter.py written  03-vectors-and-matrices
+python3 tools/chapter.py reviewed 03-vectors-and-matrices
 python3 tools/glossary.py && python3 tools/cheatsheet.py           # after any change to a chapter
 bash tools/check-all.sh 2>&1 | grep -E 'FAIL|GATES'                # never a tail
 ```

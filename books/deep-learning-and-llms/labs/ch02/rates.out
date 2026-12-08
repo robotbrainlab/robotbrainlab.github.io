@@ -1,0 +1,43 @@
+w after each update, starting from w = 1
+  step   rate 0.001    rate 0.01    rate 0.04    rate 0.05
+     0       1.0000       1.0000       1.0000       1.0000
+     1       1.0420       1.4201       2.6803       3.1003
+     2       1.0822       1.6581       1.4481       0.6499
+     3       1.1206       1.7930       2.3517       3.5087
+     5       1.1926       1.9127       2.1750       4.0646
+    10       1.3469       1.9661       1.9258      -2.5592
+    20       1.5697       1.9694       1.9674     -19.1865
+
+the loss after each update
+  step   rate 0.001    rate 0.01    rate 0.04    rate 0.05
+     0      20.4111      20.4111      20.4111      20.4111
+     1      18.6847       6.5887      11.0001      27.7634
+     2      17.1048       2.1502       5.9391      37.7707
+     3      15.6588       0.7249       3.2174      51.3918
+     5      13.1242       0.1203       0.9666      95.1665
+    10       8.4453       0.0510       0.0920     444.3956
+    20       3.5118       0.0508       0.0508    9697.4647
+
+what happened in 20 updates
+   rate  loss rose  crossed the bottom
+  0.001     0 times       0 times   loss still above 0.1
+  0.010     0 times       0 times   loss below 0.1
+  0.040     0 times      20 times   loss below 0.1
+  0.050    20 times      20 times   worse than the start
+
+result end-001: 1.5697
+result loss-001: 3.5118
+result rose-001: 0
+result crossed-001: 0
+result end-01: 1.9694
+result loss-01: 0.0508
+result rose-01: 0
+result crossed-01: 0
+result end-04: 1.9674
+result loss-04: 0.0508
+result rose-04: 0
+result crossed-04: 20
+result end-05: -19.1865
+result loss-05: 9697.4647
+result rose-05: 20
+result crossed-05: 20

@@ -101,6 +101,11 @@ def quoted_problems(chapter):
                                 f"output has no `result {name}:` line")
                 continue
             lo, hi = found[name]
+            # [2026-12-08] The book prints a negative number with the true minus sign,
+            # U+2212, which is not the hyphen a program prints. Before this line the gate
+            # read "−42.0067" as 42.0067 and failed a correct figure in chapter 2. A
+            # figure with its sign dropped still fails, which is the case that matters.
+            text = text.replace("−", "-")
             nums = [x.replace(",", "") for x in NUMBER.findall(text)]
             if not nums:
                 problems.append(f"{where}  the marked span {text!r} holds no number")

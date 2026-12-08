@@ -9,6 +9,9 @@ things before we start the book!"* Sections 1, 4, 5 and 7 changed. Section 3 has
 **Updated again the same day, in a third sitting**, after he said: *"Start chapter 1."*
 Section 8 is new, and section 1 says chapter 1 is closed.
 
+**Updated on 2026-12-08**, after he said: *"Start chapter 2."* Section 9 is new, and section 1
+says chapters 1 and 2 are closed.
+
 Read `../CLAUDE.md` first. This file is the state and the history; that file is the instructions.
 
 ---
@@ -24,7 +27,7 @@ Read `../CLAUDE.md` first. This file is the state and the history; that file is 
 | The software versions | **Fixed.** `../labs/pyproject.toml` and `uv.lock` |
 | The two trial labs | **Run.** `trials/`. Both effects appear on this machine |
 | The interview bank's questions | **Written.** `../markdown/B-interview-bank.md`, 138 questions |
-| Chapters | `[2026-12-07, third sitting]` **Chapter 1 is written, reviewed twice and closed.** 20 printed pages. The preface is written. `bash tools/check-all.sh` ends `ALL GATES PASS`. Section 8 has the account. **Chapter 2 is next** |
+| Chapters | `[2026-12-07, third sitting]` **Chapter 1 is written, reviewed twice and closed.** 20 printed pages. The preface is written. Section 8 has the account. `[2026-12-08]` **Chapter 2 is written, reviewed twice and closed too**, at 25 printed pages; section 9 has its account. `bash tools/check-all.sh` ends `ALL GATES PASS`. **Chapter 3 is next** |
 
 Both conditions of decision 8 are met. `[2026-12-07, second sitting]` **The work in section 4
 is done, and nothing blocks chapter 1.** Section 4 now records what each step found.
@@ -256,7 +259,7 @@ the first rule.
 
 ## 7. Where everything is
 
-(Section 8, *Chapter 1*, follows this table.)
+(Sections 8 and 9, *Chapter 1* and *Chapter 2*, follow this table.)
 
 | Path | What |
 |---|---|
@@ -346,3 +349,64 @@ not by me in full. The record says so. It agreed with the chapter on every point
   (`../GATES.md` §7), and Part I is delivered as a PDF when it is finished (decision 26).
 - **The session menu's description** in `../../../.claude/CLAUDE.md` said *no chapter drafted
   yet*. I changed it to *writing has started*, to keep it true. That wording is his.
+
+## 9. Chapter 2 — written, reviewed twice and closed on 2026-12-08
+
+The owner: *"Start chapter 2."*
+
+### The state
+
+| Thing | Where | State |
+|---|---|---|
+| The chapter | `../markdown/02-the-slope-and-walking-downhill.md` | Closed. 25 printed pages |
+| Its lab | `../labs/ch02/` | Six programs of its own, plus chapter 1's `trips.py` and `loss.py`, copied and compared as identical. All fresh |
+| Its record | `../records/02-the-slope-and-walking-downhill.md` | Every box ticked with evidence, both verdicts in full |
+| Appendices A and C | generated | 9 items, 23 terms, from two chapters |
+| The suite | `bash tools/check-all.sh` | `ALL GATES PASS` |
+
+### What the chapter is
+
+The derivative, from a table of small differences and then from school algebra, and gradient
+descent on one parameter. The starting height is held at 3.12 throughout and only `w` moves.
+Two derivations, each by multiplying out a square, with no chain rule: the slope of `x²` is
+`2x`, and the slope of one trip's squared error is twice the error times the distance. Then
+four learning rates on the same bowl.
+
+### What happened, and what each step taught
+
+| Step | What happened | What it taught |
+|---|---|---|
+| 1 | I read the standard book's sections before writing, as chapter 1's account said to | It was still through an agent's report, and the record says so. **The agent's first automatic summary was wrong in two places and it caught that itself.** A summary of a page is a claim |
+| 2 | The standard book's current edition has no one-parameter section on learning rates | So the four rates rest on this chapter's own runs, and the chapter may not claim more than those runs show |
+| 3 | The check of the formula against the measured slope was broken on purpose, by turning the error's sign over, before it was trusted | It stopped the program. The lab has the reader do the same |
+| 4 | `verify-labs.py` failed two correct figures | **A third gate was wrong.** The book prints a negative number with the true minus sign, and the gate read it as no sign. Fixed, and proven: a figure with its sign dropped still fails |
+| 5 | The first review found no error in any number, derivation or program, and **three sentences that teach something wrong** | Every figure was copied from saved output, and it did not help: **the errors were in what the figures were said to mean.** The worst: the chapter presented "the slope is zero" as the answer to chapter 1's question, when a zero slope with the height held finds only the bottom of one curve |
+| 6 | I computed the reviewer's numbers before acting. All held, and none was rejected | The fix for the worst one was to show it: the lab now nudges the height where the walk ended, and the loss falls |
+| 7 | The second review found two of my repairs had broken something: a term used forty lines before the chapter teaches it, and an inserted sentence that left a pronoun pointing at the wrong thing | **A fix is read as new prose, in its paragraph.** It found no teaching error left |
+| 8 | The scratch folder was cleared in the middle of the work, and a test that depended on it failed without doing anything | The chapter was untouched. **A test whose set-up can fail silently says nothing**; I ran it again and saw it fail the way it should (ledger entry 29) |
+
+**The pattern across both chapters**: chapter 1 had ten claims a notch too wide; chapter 2
+had fourteen, three of them wrong enough to mislead. Both times the arithmetic was clean.
+**The first review is where this book's real defects are found**, and neither chapter would
+have been right without it.
+
+### What chapter 3 and chapter 4 inherit
+
+- **Chapter 4 owes the reader both parameters moving at once.** Chapter 2 says three times
+  that its test cannot be complete until then.
+- **The word *gradient* has been promised to chapter 4**, and chapter 2 gave only the
+  method's name.
+- **Chapter 18 has been promised three things**: flat places that are not a bottom, what
+  decides the learning rate above which a walk diverges, and what walking downhill finds on
+  shapes that are not a bowl.
+- **Chapter 7 has been promised** the table of small differences as a check on a formula.
+- **Chapter 19 has been promised** why a step that is far too small gives a worse answer.
+- **Chapter 22 has been promised** reading a loss when more than the learning rate is wrong.
+- **In the lab's programs the parameter is `w`**, never "slope", because the chapter is
+  about the slope of the loss. Chapter 1's `loss.py` still calls it `slope`.
+
+### Still open after chapter 2
+
+- **The owner has not read chapter 2.**
+- **How a standard-book source is read** is still through an agent's report. It worked
+  twice. It is not the same as reading the page.

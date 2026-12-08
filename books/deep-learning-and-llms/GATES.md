@@ -246,7 +246,14 @@ input.** Both came from the Python book, which has no mathematics and no appendi
 | `verify-contents.py` | Failed a correct book when the appendices were switched on, because the style adds an "Appendices" line at the level of a part | A last "Appendices" line is allowed, and only last |
 
 Each fix was proven: the gate passes the correct input, and still fails a real break. **Expect
-a third.** A gate that fails is a claim, and the first question is whether the gate or the
+a third.**
+
+**`[2026-12-08]` The third came with chapter 2, in a gate written new for this book.**
+`verify-labs.py` compares a marked figure in the chapter with the line a program printed.
+The book prints a negative number with the true minus sign; a program prints a hyphen. The
+gate read `−42.0067` as 42.0067 and failed two correct figures. It now reads the true minus
+sign as a minus. Proven both ways: the correct figures pass, and the same figure with its
+sign dropped fails. A gate that fails is a claim, and the first question is whether the gate or the
 text is wrong (ledger entry 11).
 
 **What no tool here can do, stated once so that a pass is not read as more than it is:**
