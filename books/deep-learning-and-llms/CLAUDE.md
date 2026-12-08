@@ -10,8 +10,8 @@ match this file. Say that this file looks out of date, and ask.
 
 One book in three stages: core deep learning, the bridge through language modelling, then LLMs.
 It ends with the reader pretraining a small GPT on his own machine and then changing a published
-one. **57 chapters in eight parts, approved on 2026-12-07.** `[2026-12-08]` **Chapters 1 and 2 are
-written, reviewed twice and closed. Chapter 3 is next.**
+one. **57 chapters in eight parts, approved on 2026-12-07.** `[2026-12-08]` **Chapters 1, 2 and 3 are
+written, reviewed twice and closed. Chapter 4 is next.**
 
 **The book this one is modelled on is *Modern AI Engineering from Zero***, in
 `../modern-ai-engineering-from-zero/`. The owner: *"I love the modern ai book. so keep that in
@@ -37,25 +37,33 @@ Read these, in this order:
 
 ## What the next session does
 
-**`[2026-12-08]` Chapters 1 and 2 are closed, and the suite ends `ALL GATES PASS`.**
-`docs/HANDOVER.md` §8 and §9 say how each was made and what it taught. **The next action is
-chapter 3, *Vectors and Matrices*.**
+**`[2026-12-08]` Chapters 1, 2 and 3 are closed, and the suite ends `ALL GATES PASS`.**
+`docs/HANDOVER.md` §8, §9 and §10 say how each was made and what it taught. **The next
+action is chapter 4, *Many Parameters at Once*.**
 
-**Before chapter 3, read chapters 1 and 2 themselves and their rows in `LEDGER-TAUGHT.md`,
-"Do not" items included.** What they fix for chapter 3:
+**Before chapter 4, read chapters 1, 2 and 3 themselves and their rows in
+`LEDGER-TAUGHT.md`, "Do not" items included.** What they fix for chapter 4:
 
 1. **The example so far is six taxi trips** in `labs/ch01/trips.py`. Chapter 2 moved one
    parameter, `w`, with the starting height held at 3.12, and told the reader that its test
-   cannot be complete until both parameters move. **That debt is chapter 4's, not chapter
-   3's.** Chapter 3 is the mathematics chapter between them.
-2. **The sum sign arrives in chapter 3**, with the dot product. Chapters 1 and 2 wrote every
-   sum out with three dots. Chapter 3 also owns the transpose, and two "Do not" rows wait
-   for it: define the transpose before using it, and work matrix-times-vector with numbers.
-3. **Chapter 3 is the first to use NumPy** (`TOC.md`: "NumPy arrays, shapes, and why the
-   loop disappears"). It is already in `labs/pyproject.toml`. The lab pattern for a package
-   is `uv run --with numpy==2.5.5 python <program>.py`, as chapters 1 and 2 did for
-   Matplotlib.
-4. **Every figure so far is exact, because no program draws a random number.**
+   cannot be complete until both parameters move. **That debt is chapter 4's.** So is the
+   word *gradient* as a thing.
+2. **Chapter 3 gave the notation**: vectors, matrices, the dot product, the sum sign, the
+   transpose, the shape rule. It wrote the model for every trip as `ŷ = Xw + b`, and it
+   computed `Xᵀe` and named it without using it. **Chapter 4 owes its use.**
+3. **Chapter 3 added a second input, minutes**, in `labs/ch03/matrix.py` only.
+   `labs/ch01/trips.py` still has distance and fare.
+4. **NumPy is in use.** The lab pattern is `uv run --with numpy==2.5.5 python <program>.py`.
+   A NumPy vector has the shape `(6,)`, and chapter 3 says it is neither a row nor a column.
+5. **Every figure so far is exact, because no program draws a random number**, except
+   chapter 3's timing, which is a range.
+
+**The reference books are on this machine, outside the repository**, in
+`~/LearningLab/towards-intelligence/reference-books/`: Goodfellow's *Deep Learning*, Prince's
+*Understanding Deep Learning*, and Raschka's *Build a Large Language Model (From Scratch)*.
+The owner gave them on 2026-12-08. **Read the chapter's source from these files yourself,
+before the lab programs, and give the page numbers in the record. Give the reviewer the
+path and the pages too. Never copy them into the repository: it is public.**
 
 **The reading that every session does first is in the table above. The finished book's defect
 ledger was read in full on 2026-12-07 by the session that wrote chapter 1**; a later session
@@ -65,11 +73,11 @@ chapter's standard-book source before writing, and say in the record how it was 
 **The loop, which is a driver and not a habit:**
 
 ```bash
-python3 tools/chapter.py begin 03-vectors-and-matrices   # BEFORE the chapter file exists
-python3 tools/lab.py run labs/ch03/<program>.py          # the program before the words
-python3 tools/lab.py embed markdown/03-vectors-and-matrices.md
-python3 tools/chapter.py written  03-vectors-and-matrices
-python3 tools/chapter.py reviewed 03-vectors-and-matrices
+python3 tools/chapter.py begin 04-many-parameters-at-once   # BEFORE the chapter file exists
+python3 tools/lab.py run labs/ch04/<program>.py             # the program before the words
+python3 tools/lab.py embed markdown/04-many-parameters-at-once.md
+python3 tools/chapter.py written  04-many-parameters-at-once
+python3 tools/chapter.py reviewed 04-many-parameters-at-once
 python3 tools/glossary.py && python3 tools/cheatsheet.py           # after any change to a chapter
 bash tools/check-all.sh 2>&1 | grep -E 'FAIL|GATES'                # never a tail
 ```

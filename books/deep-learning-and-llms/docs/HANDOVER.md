@@ -12,6 +12,9 @@ Section 8 is new, and section 1 says chapter 1 is closed.
 **Updated on 2026-12-08**, after he said: *"Start chapter 2."* Section 9 is new, and section 1
 says chapters 1 and 2 are closed.
 
+**Updated again on 2026-12-08**, after he said: *"Write next chapter and we can push it."*
+Section 10 is new, and section 1 says chapters 1 to 3 are closed.
+
 Read `../CLAUDE.md` first. This file is the state and the history; that file is the instructions.
 
 ---
@@ -27,7 +30,7 @@ Read `../CLAUDE.md` first. This file is the state and the history; that file is 
 | The software versions | **Fixed.** `../labs/pyproject.toml` and `uv.lock` |
 | The two trial labs | **Run.** `trials/`. Both effects appear on this machine |
 | The interview bank's questions | **Written.** `../markdown/B-interview-bank.md`, 138 questions |
-| Chapters | `[2026-12-07, third sitting]` **Chapter 1 is written, reviewed twice and closed.** 20 printed pages. The preface is written. Section 8 has the account. `[2026-12-08]` **Chapter 2 is written, reviewed twice and closed too**, at 25 printed pages; section 9 has its account. `bash tools/check-all.sh` ends `ALL GATES PASS`. **Chapter 3 is next** |
+| Chapters | `[2026-12-07, third sitting]` **Chapter 1 is written, reviewed twice and closed.** 20 printed pages. The preface is written. Section 8 has the account. `[2026-12-08]` **Chapter 2 is written, reviewed twice and closed too**, at 25 printed pages; section 9 has its account. `[2026-12-08, later]` **Chapter 3 is written, reviewed twice and closed**; section 10 has its account. `bash tools/check-all.sh` ends `ALL GATES PASS`. **Chapter 4 is next** |
 
 Both conditions of decision 8 are met. `[2026-12-07, second sitting]` **The work in section 4
 is done, and nothing blocks chapter 1.** Section 4 now records what each step found.
@@ -410,3 +413,74 @@ have been right without it.
 - **The owner has not read chapter 2.**
 - **How a standard-book source is read** is still through an agent's report. It worked
   twice. It is not the same as reading the page.
+
+---
+
+## 10. Chapter 3 — written, reviewed twice and closed on 2026-12-08
+
+The owner: *"Write next chapter and we can push it."*
+
+### The state
+
+| Thing | Where | State |
+|---|---|---|
+| The chapter | `../markdown/03-vectors-and-matrices.md` | Closed. 25 printed pages, 47 to 71 |
+| Its lab | `../labs/ch03/` | Five programs: `vectors.py`, `loops.py`, `matrix.py`, `check.py`, `speed.py`. All fresh |
+| Its record | `../records/03-vectors-and-matrices.md` | Every box ticked with evidence, both verdicts in full |
+| Appendices A and C | generated | 15 items, 36 terms, from three chapters |
+| The suite | `bash tools/check-all.sh` | `ALL GATES PASS` |
+
+### What the chapter is
+
+Vectors, the dot product with the sum sign, the length of a vector, matrices, a matrix
+times a vector, the transpose, a matrix times a matrix with the shape rule, and NumPy. It
+rewrites chapter 1's loss and chapter 2's slope as dot products and gets the same figures,
+0.0567 and −42.0067. It adds a second input, minutes, so that the model for every trip is
+`ŷ = Xw + b`. It computes `Xᵀe` and names it, and leaves its use to chapter 4.
+
+### The reference books, and where they are
+
+**The owner gave three PDFs on 2026-12-08**: Goodfellow, Bengio and Courville, *Deep
+Learning*; Prince, *Understanding Deep Learning*; Raschka, *Build a Large Language Model
+(From Scratch)*. They are in `~/LearningLab/towards-intelligence/reference-books/`, which
+is **outside this repository on purpose**. **Never copy them into the repository and never
+commit them**: the repository is public and every file in it is served.
+
+**From chapter 3 on, a source is read directly from these files, and the record gives the
+page numbers.** This closes the open item of chapters 1 and 2, where a source was read
+through an agent's report.
+
+### What happened, and what each step taught
+
+| Step | What happened | What it taught |
+|---|---|---|
+| 1 | The two books were read after the lab programs were written and before the chapter's text | The record says so. **For chapter 4, read the source before the programs**, so that the examples can be shaped by it too |
+| 2 | A lab instruction said what a deliberate break would do. Run, it did something else: `X * w` does not fail, it prints a 6 by 2 grid, and the error comes some lines later | **A sentence about what a broken program does is a claim about a program.** Run the break before writing it |
+| 3 | The first review found every number right and **the headline speed figure unfair**: 350 to 425 times, from a loop that indexed a NumPy array one number at a time, which is several times slower than a loop over a list | **A comparison that changes two things at once measures neither.** The program now times a plain loop over two lists, and the figure is tens of times, given as a range, for this machine |
+| 4 | The same review found the lab's break depended on something the chapter had not taught: NumPy stretching a vector across a matrix | A lab step is part of the chapter. **What a lab step needs, the chapter must have given.** One sentence was added, and no later chapter was promised: `TOC.md` gives broadcasting to no chapter |
+| 5 | It found *"the order matters"* shown only on a pair of matrices whose shapes change | **An example can prove the claim for the wrong reason.** A pair of 2 by 2 matrices was added |
+| 6 | The timing program gave a slow first run, 22 times against about 80 | A first run is slow to start. The program now does one unmeasured run first, and says so |
+| 7 | The second review found no teaching error left, three small slips in the repairs, and **the record disagreeing with the chapter in four places** | **A fix round changes the record too.** Read the record again after every round |
+| 8 | With three chapters the Index page gave a layout warning of 10.703pt, and five attempts left the figure unchanged | The cause was found only by turning on the layout package's own trace. **Measure before choosing a lever.** The fix and what did not work are written in `../../latex/styles/deep-learning-and-llms.tex`. **Expect it to need another look when the index reaches two pages** |
+
+**The pattern holds for a third chapter**: the arithmetic was clean, and the defects were in
+what was claimed about it. This time they were claims about Python and NumPy.
+
+### What chapter 4 inherits
+
+- **`Xᵀe` is computed and named, and chapter 4 owes its use.** With the debt from chapter
+  2, chapter 4 owes the reader both parameters moving at once, and the word *gradient*.
+- **The conventions are fixed**: a row of a matrix is one example, a column is one input,
+  a vector beside a matrix is a column, and the error is prediction minus label.
+- **A NumPy vector has the shape `(6,)`** and the chapter says it is neither a row nor a
+  column. A chapter that needs a `(6, 1)` matrix must say so.
+- **Broadcasting was given in two cases only.** A chapter that needs a third gives it.
+- **The second input, minutes, exists only in `labs/ch03/matrix.py`.** `labs/ch01/trips.py`
+  still has distance and fare only.
+- `../LEDGER-TAUGHT.md` row 3 has eight "Do not" items.
+
+### Still open after chapter 3
+
+- **The owner has not read chapters 2 and 3.**
+- The first reviewer was not given the reference books, so it did not check the chapter
+  against them. **For chapter 4, give the reviewer the path and the page numbers.**

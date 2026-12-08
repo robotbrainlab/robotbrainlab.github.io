@@ -17,3 +17,22 @@
 % path from markdown/. LaTeX runs in the book folder, one level up, so it is told to look
 % from markdown/ too. Without this line the picture is found by the filter and not by TeX.
 \graphicspath{{markdown/}}
+
+% ---- The index ---------------------------------------------------
+% [2026-12-08] With three chapters the index is ONE page, and that page went over by
+% 10.703pt. What was measured (tracingmulticols=4, and \showbox on the box):
+%   - the box is a column of the index, set `\vbox to 383.96pt`, with no shrink left;
+%   - multicol balances the two columns of a last page. The columns here need 418.3pt.
+%     The room multicol allows them is the free height under the heading (395.96pt) less
+%     \multicolsep, the 12pt gap it keeps around the columns: 383.96pt;
+%   - multicol then ACCEPTS a column up to 12pt too tall (\maxbalancingoverflow) and
+%     reports the box anyway, so setting that to 0pt does not remove the warning.
+% Three levers did NOT reach it, and each left the figure at exactly 10.703pt: more
+% \textheight in the theindex hook (the finished style's lever - it acts on later index
+% pages, not the first), \enlargethispage of 1, 2 and 3 lines, and \maxbalancingoverflow.
+% The lever that reaches it is \multicolsep. Set to 0pt after the heading, the columns
+% get the 12pt back and the page builds clean. The page looks the same.
+% This copies the finished style's \indexchapter and adds the last command only. EXPECT
+% THIS TO NEED ANOTHER LOOK when the index grows to two pages: the margin now is about
+% one point, and the first page of a two-page index is not balanced at all.
+\renewcommand{\indexchapter}[1]{\titlespacing*{name=\chapter, numberless}{0pt}{24pt}{23pt}\chapter*{#1}\setlength{\multicolsep}{0pt}}

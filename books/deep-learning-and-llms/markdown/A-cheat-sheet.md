@@ -17,3 +17,9 @@ written from memory.
 | The slope of a squared error as `\(w\)`{=latex} changes, in a straight-line model | twice the error, times the input | 2 |
 | One update of gradient descent | `\(w_{\text{new}} = w - \eta \, dL/dw\)`{=latex} | 2 |
 | Which way is downhill | Opposite to the sign of the derivative | 2 |
+| Dot product | `\(\mathbf{a} \cdot \mathbf{b} = \sum_i a_i b_i\)`{=latex}. One number. The order does not matter | 3 |
+| Length of a vector | `\(\lVert \mathbf{a} \rVert = \sqrt{\mathbf{a} \cdot \mathbf{a}}\)`{=latex} | 3 |
+| The shape rule | (m × k) times (k × n) gives (m × n). The inside numbers must match | 3 |
+| The model for every example at once | `\(\hat{\mathbf{y}} = \mathbf{X}\mathbf{w} + b\)`{=latex}: one row of `\(\mathbf{X}\)`{=latex} for each example | 3 |
+| Mean squared error, with vectors | `\(L = (\mathbf{e} \cdot \mathbf{e}) / n\)`{=latex} | 3 |
+| In NumPy | `*` is elementwise; `@` is the dot product and matrix multiplication; `.T` is the transpose | 3 |
